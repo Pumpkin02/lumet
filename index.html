@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script>
+/* ====================================================================
+   1) 产品数据 —— 所有产品都在下面这个 PRODUCTS 数组里
+   ====================================================================
+   ● 修改产品：直接改对应那一段里的文字、价格、图片或链接。
+   ● 增加产品：复制一整段 { ... }, （从 { 到 }, 包括逗号），粘贴到数组里，
+               然后改内容。id 不能和别的产品重复。
+   ● 删除产品：把对应的一整段 { ... }, 删掉。
+
+   每个字段的含义：
+     id         唯一编号（任意英文/数字，不能重复）
+     name       产品名称      { de: "德语", en: "英语" }  以后可加 fr: "...", it: "..."
+     desc       产品简介      { de: "德语", en: "英语" }
+     category   分类，只能填下面 6 个之一：
+                  "mats"      Fussmatten
+                  "screen"    Displayschutz
+                  "organizer" Organizer & Aufbewahrung
+                  "sunshade"  Sonnenschutz
+                  "charging"  Ladezubehör
+                  "exterior"  Exterieur & Felgenschutz
+     fits       适配车型和年份，可以写多个：
+                  [ { model: "m3", years: "2017–2023" }, { model: "my", years: "ab 2020" } ]
+                model 只能填： "ms"=Model S  "m3"=Model 3  "mx"=Model X
+                               "my"=Model Y  "ct"=Cybertruck
+                years 随便写文字，例如 "2021–2024"；写 "2020+" 会自动显示成
+                "ab 2020"（德语）/ "2020+"（英语）
+     price      价格（CHF），写数字，例如 129 或 39.90
+     image      图片链接，例如 "images/matte-model-y.jpg"；
+                留空 "" 就显示灰色占位图。建议图片比例 4:3，浅灰或白色背景
+     payLink    该产品的付款链接（在 Payrexx 后台创建后粘贴到这里；
+                其实任何付款链接都可以，例如 Stripe Payment Link）
+     bestseller true = 同时显示在首页“热销产品”里；false = 只在产品区显示
+   ==================================================================== */
+var PRODUCTS = [
+  {
+    id: "p01",
+    name: { de: "Allwetter-Fussmatten Set", en: "All-Weather Floor Mat Set" },
+    desc: { de: "3-teiliges Set mit hohem Rand, hält Schnee, Matsch und Wasser zuverlässig zurück.",
+            en: "3-piece set with raised edges that reliably contains snow, mud and water." },
+    category: "mats",
+    fits: [ { model: "my", years: "2020–2024" } ],
+    price: 129.00,
+    image: "",
+    payLink: "https://lumet.payrexx.com/pay?tid=PLATZHALTER_01",
+    bestseller: true
+  },
+  {
+    id: "p02",
+    name: { de: "Velours-Fussmatten Premium", en: "Premium Velour Floor Mats" },
+    desc: { de: "Dichter Velours mit rutschfester Unterseite, passgenau zugeschnitten.",
+            en: "Dense velour with an anti-slip backing, cut for a precise fit." },
+    category: "mats",
+    fits: [ { model: "ms", years: "2021+" }, { model: "mx", years: "2021+" } ],
+    price: 149.00,
+    image: "",
+    payLink: "https://lumet.payrexx.com/pay?tid=PLATZHALTER_02",
+    bestseller: false
+  },
+  {
+    id: "p03",
+    name: { de: "Allwetter-Matten Heavy Duty", en: "Heavy-Duty All-Weather Mats" },
+    desc: { de: "Extra robuste Matten für Fahrer- und Beifahrerseite sowie die Rückbank.",
+            en: "Extra-tough mats for driver, passenger and rear seats." },
+    category: "mats",
+    fits: [ { model: "ct", years: "2024+" } ],
+    price: 189.00,
+    image: "",
+    payLink: "https://lumet.payrexx.com/pay?tid=PLATZHALTER_03",
+    bestseller: false
+  },
+  {
+    id: "p04",
+    name: { de: "Displayschutz Panzerglas matt, 15.4″", en: "Matte Tempered Glass Screen Protector, 15.4″" },
+    desc: { de: "Entspiegelt, reduziert Fingerabdrücke, inklusive Montagerahmen.",
+            en: "Anti-glare, reduces fingerprints, installation frame included." },
+    category: "screen",
+    fits: [ { model: "m3", years: "2017+" }, { model: "my", years: "2020+" } ],
+    price: 39.90,
+    image: "",
+    payLink: "https://lumet.payrexx.com/pay?tid=PLATZHALTER_04",
+    bestseller: true
+  },
+  {
+    id: "p05",
+    name: { de: "Displayschutz Panzerglas klar, 17″", en: "Clear Tempered Glass Screen Protector, 17″" },
+    desc: { de: "Kristallklar mit 9H-Härte, schützt vor Kratzern im Alltag.",
+            en: "Crystal clear with 9H hardness, protects against everyday scratches." },
+    category: "screen",
+    fits: [ { model: "ms", years: "2021+" }, { model: "mx", years: "2021+" } ],
+    price: 44.90,
+    image: "",
+    payLink: "https://lumet.payrexx.com/pay?tid=PLATZHALTER_05",
+    bestseller: false
+  },
+  {
+    id: "p06",
+    name: { de: "Mittelkonsolen-Organizer", en: "Centre Console Organizer" },
+    desc: { de: "Einsatz mit beflockter Oberfläche, schafft Ordnung für Schlüssel, Karten und Kleinteile.",
+            en: "Flocked insert tray that keeps keys, cards and small items in order." },
+    category: "organizer",
+    fits: [ { model: "m3", years: "2021–2023" }, { model: "my", years: "2021–2024" } ],
+    price: 29.90,
+    image: "",
+    payLink: "https://lumet.payrexx.com/pay?tid=PLATZHALTER_06",
+    bestseller: true
+  },
+  {
+    id: "p07",
+    name: { de: "Frunk-Organizer faltbar", en: "Foldable Frunk Organizer" },
+    desc: { de: "Faltbare Box mit Trennwänden, ideal für Einkäufe und Ladekabel.",
+            en: "Foldable box with dividers, ideal for groceries and charging cables." },
+    category: "organizer",
+    fits: [ { model: "ms", years: "2021+" }, { model: "m3", years: "2017+" }, { model: "mx", years: "2021+" },
+            { model: "my", years: "2020+" }, { model: "ct", years: "2024+" } ],
+    price: 59.90,
+    image: "",
+    payLink: "https://lumet.payrexx.com/pay?tid=PLATZHALTER_07",
+    bestseller: false
+  },
+  {
+    id: "p08",
+    name: { de: "Glasdach-Sonnenschutz", en: "Glass Roof Sunshade" },
+    desc: { de: "Zweiteiliges Netz mit Wärmeschutzfolie, in Sekunden montiert und klein faltbar.",
+            en: "Two-piece mesh with heat-reflective layer, fits in seconds and folds small." },
+    category: "sunshade",
+    fits: [ { model: "m3", years: "2017+" }, { model: "my", years: "2020+" } ],
+    price: 89.00,
+    image: "",
+    payLink: "https://lumet.payrexx.com/pay?tid=PLATZHALTER_08",
+    bestseller: true
+  },
+  {
+    id: "p09",
+    name: { de: "Frontscheiben-Sonnenschutz", en: "Windscreen Sunshade" },
+    desc: { de: "Faltbarer Schirm in Fahrzeuggrösse, hält den Innenraum spürbar kühler.",
+            en: "Foldable shade sized to the vehicle, keeps the cabin noticeably cooler." },
+    category: "sunshade",
+    fits: [ { model: "ms", years: "2021+" }, { model: "mx", years: "2021+" }, { model: "ct", years: "2024+" } ],
+    price: 69.00,
+    image: "",
+    payLink: "https://lumet.payrexx.com/pay?tid=PLATZHALTER_09",
+    bestseller: false
+  },
+  {
+    id: "p10",
+    name: { de: "Ladekabel-Halter & Organizer", en: "Charging Cable Holder & Organizer" },
+    desc: { de: "Wandhalterung mit Steckeraufnahme, hält das Ladekabel sauber und griffbereit.",
+            en: "Wall mount with connector dock that keeps your cable tidy and within reach." },
+    category: "charging",
+    fits: [ { model: "ms", years: "2012+" }, { model: "m3", years: "2017+" }, { model: "mx", years: "2016+" },
+            { model: "my", years: "2020+" }, { model: "ct", years: "2024+" } ],
+    price: 34.90,
+    image: "",
+    payLink: "https://lumet.payrexx.com/pay?tid=PLATZHALTER_10",
+    bestseller: true
+  },
+  {
+    id: "p11",
+    name: { de: "Felgenschutz-Ringe, 4er-Set", en: "Rim Protector Rings, Set of 4" },
+    desc: { de: "Schützt die Felgen vor Bordsteinschäden, dezent in Schwarz.",
+            en: "Protects your rims from kerb damage, in discreet black." },
+    category: "exterior",
+    fits: [ { model: "m3", years: "2017+" }, { model: "my", years: "2020+" } ],
+    price: 79.00,
+    image: "",
+    payLink: "https://lumet.payrexx.com/pay?tid=PLATZHALTER_11",
+    bestseller: true
+  },
+  {
+    id: "p12",
+    name: { de: "Schmutzfänger-Set", en: "Mud Flap Set" },
+    desc: { de: "4-teiliges Set, schützt den Lack vor Steinschlag und Spritzwasser. Montage ohne Bohren.",
+            en: "4-piece set that protects paint from stone chips and spray. No drilling required." },
+    category: "exterior",
+    fits: [ { model: "my", years: "2020–2024" }, { model: "mx", years: "2021+" } ],
+    price: 49.90,
+    image: "",
+    payLink: "https://lumet.payrexx.com/pay?tid=PLATZHALTER_12",
+    bestseller: false
+  }
+];
+
+/* ====================================================================
+   2) 店铺联系信息（邮箱、地址）—— 上线前改成真实信息
+   ==================================================================== */
+var SHOP = {
+  email: "info@lumet.ch",
+  addressLines: ["Lumet", "Musterstrasse 1", "8000 Zürich", "Schweiz"]
+  /* 地图：在页面下方搜索 “openstreetmap” 可以找到地图 iframe，替换坐标即可 */
+};
+
+/* ====================================================================
+   3) 全站文字（翻译）—— 所有界面文字都在这里
+   ====================================================================
+   增加一种语言（例如法语）只需两步：
+     a) 在 LANGS 里加一项： { code: "fr", label: "FR" }
+     b) 复制整个  de: { ... }  这一块，改名为  fr: { ... }  并把文字翻译掉
+        （产品的 name / desc 里也补上 fr: "..."）
+   没翻译的条目会自动显示德语，所以可以一点点补。
+   ==================================================================== */
+var LANGS = [
+  { code: "de", label: "DE" },
+  { code: "en", label: "EN" }
+  /* { code: "fr", label: "FR" }, { code: "it", label: "IT" } */
+];
+
+var I18N = {
+  de: {
+    "meta.title": "Lumet – Premium-Zubehör für jedes Tesla-Modell | Schweiz",
+    "meta.desc": "Passgenaues Premium-Zubehör für Model S, Model 3, Model X, Model Y und Cybertruck. Schneller Versand in der Schweiz, Preise in CHF, Zahlung mit TWINT, Kreditkarte, Apple Pay und Google Pay.",
+    "skip": "Zum Inhalt springen",
+    "nav.products": "Produkte",
+    "nav.about": "Über uns",
+    "nav.faq": "FAQ",
+    "nav.contact": "Kontakt",
+    "nav.menu": "Menü",
+    "nav.lang": "Sprache",
+
+    "hero.eyebrow": "Zubehör-Shop aus der Schweiz",
+    "hero.title": "Premium-Zubehör für jedes Tesla-Modell",
+    "hero.text": "Sorgfältig ausgewählt, passgenau für Ihr Modell und Baujahr, geliefert aus der Schweiz.",
+    "hero.cta": "Jetzt entdecken",
+
+    "usp.1.title": "Schneller Versand in der Schweiz",
+    "usp.1.text": "Versand ab Schweizer Lager, in der Regel in 1–3 Werktagen bei Ihnen.",
+    "usp.2.title": "Passgenau für jedes Modell",
+    "usp.2.text": "Jedes Produkt ist mit Modell und Baujahr gekennzeichnet.",
+    "usp.3.title": "Persönlicher Support",
+    "usp.3.text": "Fragen zur Kompatibilität? Wir antworten persönlich.",
+
+    "best.title": "Bestseller",
+    "best.text": "Die beliebtesten Produkte unserer Kundinnen und Kunden.",
+    "best.all": "Alle Produkte ansehen",
+
+    "products.title": "Produkte",
+    "products.text": "Wählen Sie Ihr Modell und die Kategorie, um passendes Zubehör zu finden.",
+    "filter.model": "Modell",
+    "filter.category": "Kategorie",
+    "filter.all": "Alle",
+    "filter.allCats": "Alle Kategorien",
+    "filter.reset": "Filter zurücksetzen",
+    "products.count.one": "1 Produkt",
+    "products.count.many": "{n} Produkte",
+    "products.empty": "Für diese Auswahl haben wir aktuell kein Produkt. Schreiben Sie uns, wir helfen gerne weiter.",
+    "product.fits": "Passend für",
+    "product.buy": "Kaufen",
+    "product.buyLabel": "{name} kaufen (öffnet in neuem Fenster)",
+    "product.vat": "inkl. MwSt.",
+    "years.from": "ab {y}",
+    "pay.title": "Sicher bezahlen mit",
+    "pay.card": "Kreditkarte",
+
+    "cat.mats": "Fussmatten",
+    "cat.screen": "Displayschutz",
+    "cat.organizer": "Organizer & Aufbewahrung",
+    "cat.sunshade": "Sonnenschutz",
+    "cat.charging": "Ladezubehör",
+    "cat.exterior": "Exterieur & Felgenschutz",
+
+    "about.title": "Über uns",
+    "about.lead": "Lumet ist aus einer einfachen Erfahrung entstanden: gutes Zubehör zu finden, das wirklich passt, war mühsamer als es sein sollte.",
+    "about.p1": "Als Tesla-Fahrer haben wir selbst zu oft Produkte bestellt, die nicht genau passten, lange unterwegs waren oder nach wenigen Monaten ersetzt werden mussten. Deshalb haben wir Lumet gegründet: ein kleines Sortiment, das wir selbst testen, mit klaren Angaben zu Modell und Baujahr.",
+    "about.p2": "Dieser Text ist ein Platzhalter und wird durch Ihre eigene Geschichte ersetzt.",
+    "about.promise": "Unser Versprechen",
+    "about.v1.title": "Qualität",
+    "about.v1.text": "Wir führen nur Produkte, die wir selbst verbaut und im Alltag geprüft haben.",
+    "about.v2.title": "Schneller Versand",
+    "about.v2.text": "Lagerware versenden wir aus der Schweiz, ohne Zoll und ohne Überraschungen.",
+    "about.v3.title": "Service nach dem Kauf",
+    "about.v3.text": "Passt etwas nicht, finden wir eine Lösung: Umtausch oder Rückgabe, unkompliziert.",
+
+    "faq.title": "Häufige Fragen",
+    "faq.shipping.q": "Wie hoch sind die Versandkosten?",
+    "faq.shipping.a": "Der Versand innerhalb der Schweiz und nach Liechtenstein kostet CHF 7.90. Ab einem Bestellwert von CHF 100 liefern wir versandkostenfrei. (Platzhalter)",
+    "faq.delivery.q": "Wie lange dauert die Lieferung?",
+    "faq.delivery.a": "Lagerware versenden wir innerhalb von 1–2 Werktagen mit der Schweizerischen Post. Die Lieferung erfolgt in der Regel in 1–3 Werktagen. (Platzhalter)",
+    "faq.payment.q": "Welche Zahlungsarten akzeptieren Sie?",
+    "faq.payment.a": "Sie können mit TWINT, Kreditkarte, Apple Pay und Google Pay bezahlen. Die Zahlung wird sicher über den Schweizer Zahlungsanbieter Payrexx abgewickelt.",
+    "faq.returns.q": "Kann ich Artikel zurückgeben oder umtauschen?",
+    "faq.returns.a": "Ja. Unbenutzte Artikel in Originalverpackung können Sie innerhalb von 14 Tagen nach Erhalt zurückgeben oder umtauschen. Schreiben Sie uns kurz vor der Rücksendung. (Platzhalter)",
+    "faq.fit.q": "Wie weiss ich, ob ein Produkt zu meinem Fahrzeug passt?",
+    "faq.fit.a": "Bei jedem Produkt stehen die passenden Modelle und Baujahre. Mit dem Modellfilter sehen Sie nur passendes Zubehör. Wenn Sie unsicher sind, senden Sie uns Modell und Baujahr über das Kontaktformular, wir prüfen es für Sie.",
+
+    "contact.title": "Kontakt",
+    "contact.text": "Fragen zu einem Produkt oder zur Kompatibilität? Schreiben Sie uns, wir melden uns in der Regel innerhalb eines Werktags.",
+    "form.name": "Name",
+    "form.email": "E-Mail",
+    "form.model": "Fahrzeugmodell",
+    "form.model.choose": "Bitte wählen",
+    "form.model.other": "Anderes / noch keines",
+    "form.message": "Nachricht",
+    "form.send": "Nachricht senden",
+    "form.sending": "Wird gesendet …",
+    "form.success": "Vielen Dank! Ihre Nachricht ist bei uns angekommen.",
+    "form.error": "Die Nachricht konnte nicht gesendet werden. Bitte schreiben Sie uns direkt per E-Mail.",
+    "contact.email": "E-Mail",
+    "contact.address": "Adresse",
+    "contact.map": "Karte mit dem Standort von Lumet",
+
+    "footer.tagline": "Premium-Zubehör für jedes Tesla-Modell.",
+    "footer.legal": "Rechtliches",
+    "footer.disclaimer": "Lumet ist nicht mit Tesla, Inc. verbunden. ‚Tesla‘ und die Modellnamen dienen ausschliesslich zur Angabe der Kompatibilität.",
+    "footer.rights": "Alle Rechte vorbehalten.",
+    "legal.close": "Schliessen",
+    "legal.imprint.title": "Impressum",
+    "legal.imprint.body": "Platzhalter. Hier folgen: Firmenname und Rechtsform, Adresse, Kontakt (E-Mail, Telefon), vertretungsberechtigte Person, UID / Handelsregisternummer.",
+    "legal.privacy.title": "Datenschutzerklärung",
+    "legal.privacy.body": "Platzhalter. Hier folgt die Datenschutzerklärung: welche Daten erhoben werden (Kontaktformular, Zahlungsabwicklung über Payrexx, Hosting, eingebettete Karte), zu welchem Zweck und welche Rechte Sie haben.",
+    "legal.terms.title": "Allgemeine Geschäftsbedingungen (AGB)",
+    "legal.terms.body": "Platzhalter. Hier folgen die AGB: Vertragsabschluss, Preise und Zahlung, Lieferung, Gewährleistung, Haftung, anwendbares Recht und Gerichtsstand.",
+    "legal.shipping.title": "Versand & Rückgabe",
+    "legal.shipping.body": "Platzhalter. Hier folgen die Details zu Versandkosten, Lieferzeiten, Liefergebiet sowie zu Rückgabe und Umtausch."
+  },
+
+  en: {
+    "meta.title": "Lumet – Premium Accessories for Every Tesla Model | Switzerland",
+    "meta.desc": "Precisely fitting premium accessories for Model S, Model 3, Model X, Model Y and Cybertruck. Fast shipping within Switzerland, prices in CHF, pay with TWINT, credit card, Apple Pay or Google Pay.",
+    "skip": "Skip to content",
+    "nav.products": "Products",
+    "nav.about": "About",
+    "nav.faq": "FAQ",
+    "nav.contact": "Contact",
+    "nav.menu": "Menu",
+    "nav.lang": "Language",
+
+    "hero.eyebrow": "Accessory shop from Switzerland",
+    "hero.title": "Premium accessories for every Tesla model",
+    "hero.text": "Carefully selected, made to fit your model and year, shipped from Switzerland.",
+    "hero.cta": "Shop now",
+
+    "usp.1.title": "Fast shipping within Switzerland",
+    "usp.1.text": "Shipped from our Swiss warehouse, usually with you in 1–3 working days.",
+    "usp.2.title": "A precise fit for every model",
+    "usp.2.text": "Every product is labelled with model and model year.",
+    "usp.3.title": "Personal support",
+    "usp.3.text": "Questions about compatibility? You get a personal answer.",
+
+    "best.title": "Bestsellers",
+    "best.text": "The products our customers choose most.",
+    "best.all": "View all products",
+
+    "products.title": "Products",
+    "products.text": "Choose your model and a category to find accessories that fit.",
+    "filter.model": "Model",
+    "filter.category": "Category",
+    "filter.all": "All",
+    "filter.allCats": "All categories",
+    "filter.reset": "Reset filters",
+    "products.count.one": "1 product",
+    "products.count.many": "{n} products",
+    "products.empty": "We currently have no product for this selection. Get in touch and we will be glad to help.",
+    "product.fits": "Fits",
+    "product.buy": "Buy",
+    "product.buyLabel": "Buy {name} (opens in a new window)",
+    "product.vat": "incl. VAT",
+    "years.from": "{y}+",
+    "pay.title": "Pay securely with",
+    "pay.card": "Credit card",
+
+    "cat.mats": "Floor mats",
+    "cat.screen": "Screen protection",
+    "cat.organizer": "Organizers & storage",
+    "cat.sunshade": "Sunshades",
+    "cat.charging": "Charging accessories",
+    "cat.exterior": "Exterior & rim protection",
+
+    "about.title": "About us",
+    "about.lead": "Lumet grew out of a simple experience: finding good accessories that really fit was harder than it should be.",
+    "about.p1": "As Tesla drivers, we too often ordered products that did not quite fit, took weeks to arrive or had to be replaced after a few months. So we started Lumet: a small range that we test ourselves, with clear information on model and year.",
+    "about.p2": "This text is a placeholder and will be replaced with your own story.",
+    "about.promise": "Our promise",
+    "about.v1.title": "Quality",
+    "about.v1.text": "We only stock products we have installed and tested in daily use ourselves.",
+    "about.v2.title": "Fast shipping",
+    "about.v2.text": "In-stock items ship from Switzerland, with no customs and no surprises.",
+    "about.v3.title": "Service after your purchase",
+    "about.v3.text": "If something does not fit, we find a solution: exchange or return, without hassle.",
+
+    "faq.title": "Frequently asked questions",
+    "faq.shipping.q": "How much is shipping?",
+    "faq.shipping.a": "Shipping within Switzerland and to Liechtenstein costs CHF 7.90. Orders of CHF 100 or more ship free. (Placeholder)",
+    "faq.delivery.q": "How long does delivery take?",
+    "faq.delivery.a": "In-stock items are dispatched within 1–2 working days with Swiss Post. Delivery usually takes 1–3 working days. (Placeholder)",
+    "faq.payment.q": "Which payment methods do you accept?",
+    "faq.payment.a": "You can pay with TWINT, credit card, Apple Pay and Google Pay. Payments are processed securely by the Swiss payment provider Payrexx.",
+    "faq.returns.q": "Can I return or exchange an item?",
+    "faq.returns.a": "Yes. Unused items in their original packaging can be returned or exchanged within 14 days of receipt. Please send us a short message before returning. (Placeholder)",
+    "faq.fit.q": "How do I know whether a product fits my car?",
+    "faq.fit.a": "Every product lists the compatible models and years. Use the model filter to see only accessories that fit. If you are unsure, send us your model and year through the contact form and we will check for you.",
+
+    "contact.title": "Contact",
+    "contact.text": "Questions about a product or compatibility? Write to us and we will usually reply within one working day.",
+    "form.name": "Name",
+    "form.email": "Email",
+    "form.model": "Vehicle model",
+    "form.model.choose": "Please choose",
+    "form.model.other": "Other / none yet",
+    "form.message": "Message",
+    "form.send": "Send message",
+    "form.sending": "Sending …",
+    "form.success": "Thank you! We have received your message.",
+    "form.error": "Your message could not be sent. Please email us directly.",
+    "contact.email": "Email",
+    "contact.address": "Address",
+    "contact.map": "Map showing the location of Lumet",
+
+    "footer.tagline": "Premium accessories for every Tesla model.",
+    "footer.legal": "Legal",
+    "footer.disclaimer": "Lumet is not affiliated with Tesla, Inc. ‘Tesla’ and the model names are used solely to indicate compatibility.",
+    "footer.rights": "All rights reserved.",
+    "legal.close": "Close",
+    "legal.imprint.title": "Legal notice",
+    "legal.imprint.body": "Placeholder. To be added: company name and legal form, address, contact (email, phone), authorised representative, UID / commercial register number.",
+    "legal.privacy.title": "Privacy policy",
+    "legal.privacy.body": "Placeholder. The privacy policy goes here: which data is collected (contact form, payment processing by Payrexx, hosting, embedded map), for what purpose, and which rights you have.",
+    "legal.terms.title": "Terms and conditions",
+    "legal.terms.body": "Placeholder. The terms go here: conclusion of contract, prices and payment, delivery, warranty, liability, applicable law and place of jurisdiction.",
+    "legal.shipping.title": "Shipping & returns",
+    "legal.shipping.body": "Placeholder. Details on shipping costs, delivery times, delivery area, returns and exchanges go here."
+  }
+};
+</script>
+
+<!-- SEO：下面是默认（德语）内容，切换语言时脚本会自动更新。
+     上线前把 https://www.lumet.ch/ 换成真实域名，并准备一张 1200×630 的分享图 og-image.jpg -->
+<title>Lumet – Premium-Zubehör für jedes Tesla-Modell | Schweiz</title>
+<meta name="description" content="Passgenaues Premium-Zubehör für Model S, Model 3, Model X, Model Y und Cybertruck. Schneller Versand in der Schweiz, Preise in CHF, Zahlung mit TWINT, Kreditkarte, Apple Pay und Google Pay.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumet">
+<meta property="og:title" content="Lumet – Premium-Zubehör für jedes Tesla-Modell | Schweiz">
+<meta property="og:description" content="Passgenaues Premium-Zubehör für Model S, Model 3, Model X, Model Y und Cybertruck. Schneller Versand in der Schweiz, Preise in CHF.">
+<meta property="og:locale" content="de_CH">
+<meta property="og:url" content="https://www.lumet.ch/">
+<meta property="og:image" content="https://www.lumet.ch/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f3a'/%3E%3Cpath d='M11 8v16h11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<style>
+/* ---------- 设计变量：颜色、圆角、间距全站统一，在这里改 ---------- */
+:root {
+  --navy: #0b1f3a;
+  --navy-2: #12305a;
+  --accent: #1f5fd1;
+  --text: #0f1b2d;
+  --muted: #5a6677;
+  --line: #e3e7ed;
+  --soft: #f3f5f8;
+  --white: #fff;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --pill: 999px;
+  --wrap: 1160px;
+  --pad: 20px;
+  --section: 72px;
+  --header-h: 64px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+@media (min-width: 900px) { :root { --pad: 32px; --section: 112px; --header-h: 72px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; font-family: var(--font); color: var(--text); background: var(--white); line-height: 1.6; font-size: 16px; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+section[id] { scroll-margin-top: var(--header-h); }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+.section { padding: var(--section) 0; }
+.section--soft { background: var(--soft); }
+.section-head { max-width: 640px; margin-bottom: 40px; }
+.section-head h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 650; }
+.section-head p { margin-top: 12px; color: var(--muted); font-size: 17px; }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: var(--radius-sm); z-index: 100; }
+.skip:focus { left: 8px; }
+
+/* ---------- 按钮 ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border-radius: var(--pill); border: 1px solid transparent; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color .15s, color .15s, border-color .15s; }
+.btn--primary { background: var(--navy); color: #fff; }
+.btn--primary:hover { background: var(--navy-2); }
+.btn--light { background: #fff; color: var(--navy); }
+.btn--light:hover { background: #e8eefa; }
+.btn--ghost { border-color: var(--line); background: #fff; color: var(--navy); }
+.btn--ghost:hover { border-color: var(--navy); }
+.btn[disabled] { opacity: .6; cursor: default; }
+
+/* ---------- 顶部导航 ---------- */
+.header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--line); }
+.header .wrap { display: flex; align-items: center; height: var(--header-h); gap: 16px; }
+.logo { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--navy); text-decoration: none; margin-right: auto; }
+.nav { display: flex; gap: 4px; }
+.nav a { padding: 8px 14px; border-radius: var(--pill); text-decoration: none; font-size: 15px; font-weight: 500; color: var(--text); transition: background-color .15s; }
+.nav a:hover { background: var(--soft); }
+.lang { display: flex; border: 1px solid var(--line); border-radius: var(--pill); padding: 3px; }
+.lang button { border: 0; background: none; padding: 5px 11px; border-radius: var(--pill); font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.burger { display: none; width: 44px; height: 44px; border: 0; background: none; border-radius: var(--radius-sm); cursor: pointer; padding: 0; align-items: center; justify-content: center; }
+.burger span, .burger span::before, .burger span::after { display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px; position: relative; transition: transform .15s, background-color .15s; }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+.burger span::before { top: -7px; } .burger span::after { top: 7px; }
+.burger[aria-expanded="true"] span { background: transparent; }
+.burger[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 819px) {
+  .burger { display: inline-flex; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; padding: 8px var(--pad) 16px; gap: 0; }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 4px; border-radius: 0; font-size: 17px; border-bottom: 1px solid var(--line); }
+  .nav a:last-child { border-bottom: 0; }
+}
+
+/* ---------- 首页 Hero ---------- */
+.hero { background: radial-gradient(120% 140% at 85% 0%, #1a3f77 0%, var(--navy) 55%); color: #fff; }
+.hero .wrap { padding-top: clamp(72px, 12vw, 150px); padding-bottom: clamp(72px, 12vw, 150px); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #a9bfe6; }
+.hero h1 { font-size: clamp(36px, 6.4vw, 68px); font-weight: 650; max-width: 14em; margin-top: 18px; }
+.hero p.lead { margin-top: 20px; max-width: 34em; font-size: clamp(17px, 2vw, 20px); color: #d3ddef; }
+.hero .btn { margin-top: 36px; min-height: 52px; padding: 0 32px; font-size: 16px; }
+
+.usps { display: grid; gap: 28px; padding: 48px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 760px) { .usps { grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 64px 0; } }
+.usp { display: flex; gap: 16px; align-items: flex-start; }
+.usp svg { flex: none; width: 44px; height: 44px; padding: 11px; border-radius: var(--radius-sm); background: var(--soft); color: var(--navy); }
+.usp h3 { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; }
+.usp p { margin-top: 4px; color: var(--muted); font-size: 15px; }
+
+/* ---------- 产品卡片 ---------- */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+@media (min-width: 1040px) { .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 380px) { .grid { grid-template-columns: 1fr; } }
+.card { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+.card:hover { border-color: #c9d1dc; box-shadow: 0 8px 24px rgba(11,31,58,.07); }
+.card__img { background: var(--soft); aspect-ratio: 4 / 3; }
+.card__img img { width: 100%; height: 100%; object-fit: cover; }
+.card__body { display: flex; flex-direction: column; flex: 1; padding: 14px; gap: 8px; }
+@media (min-width: 720px) { .card__body { padding: 20px; gap: 10px; } }
+.card__cat { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.card h3 { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; overflow-wrap: anywhere; }
+@media (min-width: 720px) { .card h3 { font-size: 18px; } }
+.card__desc { color: var(--muted); font-size: 14px; display: none; }
+@media (min-width: 720px) { .card__desc { display: block; } }
+.fits { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.fits li { font-size: 12px; background: var(--soft); border-radius: 6px; padding: 3px 8px; color: var(--text); white-space: nowrap; }
+.card__foot { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.price { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+.card .btn { min-height: 42px; padding: 0 20px; flex: 1 1 auto; max-width: 100%; }
+@media (min-width: 720px) { .card .btn { flex: 0 0 auto; } }
+.center { text-align: center; margin-top: 40px; }
+
+/* ---------- 筛选 ---------- */
+.filters { display: grid; gap: 16px; margin-bottom: 20px; }
+.filter__label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0 calc(var(--pad) * -1); padding-left: var(--pad); padding-right: var(--pad); scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+@media (min-width: 900px) { .chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; } }
+.chip { flex: none; min-height: 40px; padding: 0 16px; border-radius: var(--pill); border: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: border-color .15s, background-color .15s, color .15s; }
+.chip:hover { border-color: var(--navy); }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.count { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.empty { background: var(--soft); border-radius: var(--radius); padding: 40px 24px; text-align: center; color: var(--muted); }
+.empty .btn { margin-top: 20px; }
+.pay { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.pay__title { font-size: 14px; color: var(--muted); }
+.pay ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.pay li { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; background: #fff; }
+
+/* ---------- 关于我们 ---------- */
+.about { display: grid; gap: 40px; }
+@media (min-width: 900px) { .about { grid-template-columns: 1.1fr 1fr; gap: 80px; } }
+.about .lead { font-size: clamp(19px, 2.2vw, 23px); line-height: 1.45; letter-spacing: -0.01em; }
+.about p + p { margin-top: 18px; }
+.about .body { color: var(--muted); }
+.values h3.small { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+.values dl { margin: 0; }
+.values div { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.values div:last-child { border-bottom: 0; }
+.values dt { font-weight: 650; font-size: 17px; }
+.values dd { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 800px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; padding: 20px 40px 20px 0; font-weight: 600; font-size: 17px; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: translateY(-70%) rotate(45deg); transition: transform .15s; }
+.faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.faq details p { padding: 0 40px 22px 0; color: var(--muted); }
+
+/* ---------- 联系 ---------- */
+.contact { display: grid; gap: 40px; }
+@media (min-width: 900px) { .contact { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.form { display: grid; gap: 16px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #cdd4dd; border-radius: var(--radius-sm); background: #fff; font-size: 16px; }
+.field textarea { min-height: 140px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.hp { position: absolute; left: -9999px; }
+.form__msg { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 15px; }
+.form__msg--ok { background: #e7f5ec; color: #14532d; }
+.form__msg--err { background: #fdecec; color: #8a1c1c; }
+.info { display: grid; gap: 24px; align-content: start; }
+.info dl { margin: 0; display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
+.info dt { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+.info dd { margin: 0; overflow-wrap: anywhere; }
+.info address { font-style: normal; }
+.map { border: 0; width: 100%; height: 300px; border-radius: var(--radius); background: var(--soft); display: block; }
+
+/* ---------- 页脚 ---------- */
+.footer { background: var(--navy); color: #c9d5ea; padding: 56px 0 32px; font-size: 15px; }
+.footer__top { display: grid; gap: 32px; }
+@media (min-width: 760px) { .footer__top { grid-template-columns: 1.4fr 1fr 1fr; } }
+.footer .logo { color: #fff; }
+.footer h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #8fa6cf; font-weight: 600; margin-bottom: 12px; }
+.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.footer .linkbtn { background: none; border: 0; padding: 6px 0; color: #e6ecf7; cursor: pointer; text-align: left; font-size: 15px; }
+.footer .linkbtn:hover { text-decoration: underline; }
+.footer .pay-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.footer .pay-list li { border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; color: #fff; }
+.footer__bottom { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14); display: grid; gap: 10px; font-size: 13px; color: #9fb2d3; }
+
+/* ---------- 法律信息弹窗 ---------- */
+dialog { border: 0; border-radius: var(--radius); padding: 0; width: min(640px, calc(100vw - 32px)); max-height: min(80vh, 720px); color: var(--text); }
+dialog::backdrop { background: rgba(11,31,58,.55); }
+.dlg { padding: 28px; }
+.dlg h2 { font-size: 24px; margin-bottom: 14px; padding-right: 40px; }
+.dlg p { color: var(--muted); }
+.dlg .btn { margin-top: 24px; }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main" data-i18n="skip"></a>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Lumet">Lumet</a>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <a href="#produkte" data-i18n="nav.products"></a>
+      <a href="#ueber-uns" data-i18n="nav.about"></a>
+      <a href="#faq" data-i18n="nav.faq"></a>
+      <a href="#kontakt" data-i18n="nav.contact"></a>
+    </nav>
+    <div class="lang" id="lang" role="group" data-i18n-aria="nav.lang"></div>
+    <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" data-i18n-aria="nav.menu"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. 首页 -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+      <h1 data-i18n="hero.title"></h1>
+      <p class="lead" data-i18n="hero.text"></p>
+      <a class="btn btn--light" href="#produkte" data-i18n="hero.cta"></a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="usps">
+      <div class="usp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4V7z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>
+        <div><h3 data-i18n="usp.1.title"></h3><p data-i18n="usp.1.text"></p></div>
+      </div>
+      <div class="usp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>
+        <div><h3 data-i18n="usp.2.title"></h3><p data-i18n="usp.2.text"></p></div>
+      </div>
+      <div class="usp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg>
+        <div><h3 data-i18n="usp.3.title"></h3><p data-i18n="usp.3.text"></p></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="bestseller" aria-labelledby="best-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="best-h" data-i18n="best.title"></h2>
+        <p data-i18n="best.text"></p>
+      </div>
+      <ul class="grid" id="best-grid"></ul>
+      <p class="center"><a class="btn btn--ghost" href="#produkte" data-i18n="best.all"></a></p>
+    </div>
+  </section>
+
+  <!-- 2. 产品区 -->
+  <section class="section section--soft" id="produkte" aria-labelledby="prod-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="prod-h" data-i18n="products.title"></h2>
+        <p data-i18n="products.text"></p>
+      </div>
+      <div class="filters">
+        <div>
+          <div class="filter__label" id="f-model-l" data-i18n="filter.model"></div>
+          <div class="chips" id="f-model" role="group" aria-labelledby="f-model-l"></div>
+        </div>
+        <div>
+          <div class="filter__label" id="f-cat-l" data-i18n="filter.category"></div>
+          <div class="chips" id="f-cat" role="group" aria-labelledby="f-cat-l"></div>
+        </div>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="grid grid--4" id="grid"></ul>
+      <div class="empty" id="empty" hidden>
+        <p data-i18n="products.empty"></p>
+        <button class="btn btn--ghost" type="button" id="reset" data-i18n="filter.reset"></button>
+      </div>
+      <div class="pay">
+        <span class="pay__title" data-i18n="pay.title"></span>
+        <ul>
+          <li>TWINT</li><li data-i18n="pay.card"></li><li>Apple Pay</li><li>Google Pay</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 关于我们 -->
+  <section class="section" id="ueber-uns" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="about-h" data-i18n="about.title"></h2></div>
+      <div class="about">
+        <div>
+          <p class="lead" data-i18n="about.lead"></p>
+          <p class="body" data-i18n="about.p1"></p>
+          <p class="body" data-i18n="about.p2"></p>
+        </div>
+        <div class="values">
+          <h3 class="small" data-i18n="about.promise"></h3>
+          <dl>
+            <div><dt data-i18n="about.v1.title"></dt><dd data-i18n="about.v1.text"></dd></div>
+            <div><dt data-i18n="about.v2.title"></dt><dd data-i18n="about.v2.text"></dd></div>
+            <div><dt data-i18n="about.v3.title"></dt><dd data-i18n="about.v3.text"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FAQ -->
+  <section class="section section--soft" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="faq-h" data-i18n="faq.title"></h2></div>
+      <div class="faq">
+        <details><summary data-i18n="faq.shipping.q"></summary><p data-i18n="faq.shipping.a"></p></details>
+        <details><summary data-i18n="faq.delivery.q"></summary><p data-i18n="faq.delivery.a"></p></details>
+        <details><summary data-i18n="faq.payment.q"></summary><p data-i18n="faq.payment.a"></p></details>
+        <details><summary data-i18n="faq.returns.q"></summary><p data-i18n="faq.returns.a"></p></details>
+        <details><summary data-i18n="faq.fit.q"></summary><p data-i18n="faq.fit.a"></p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 联系 -->
+  <section class="section" id="kontakt" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="contact-h" data-i18n="contact.title"></h2>
+        <p data-i18n="contact.text"></p>
+      </div>
+      <div class="contact">
+        <!-- Netlify Forms：部署到 Netlify 后，留言会自动出现在 Netlify 后台的 Forms 里 -->
+        <form class="form" id="form" name="kontakt" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="kontakt">
+          <p class="hp" aria-hidden="true"><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field">
+            <label for="c-name" data-i18n="form.name"></label>
+            <input id="c-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="c-email" data-i18n="form.email"></label>
+            <input id="c-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="c-model" data-i18n="form.model"></label>
+            <select id="c-model" name="modell" required>
+              <option value="" data-i18n="form.model.choose"></option>
+              <option>Model S</option>
+              <option>Model 3</option>
+              <option>Model X</option>
+              <option>Model Y</option>
+              <option>Cybertruck</option>
+              <option value="Anderes" data-i18n="form.model.other"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-msg" data-i18n="form.message"></label>
+            <textarea id="c-msg" name="nachricht" required></textarea>
+          </div>
+          <div><button class="btn btn--primary" type="submit" id="send" data-i18n="form.send"></button></div>
+          <p class="form__msg form__msg--ok" id="form-ok" role="status" hidden data-i18n="form.success"></p>
+          <p class="form__msg form__msg--err" id="form-err" role="alert" hidden data-i18n="form.error"></p>
+        </form>
+
+        <div class="info">
+          <dl>
+            <div>
+              <dt data-i18n="contact.email"></dt>
+              <dd><a id="shop-email" href="#"></a></dd>
+            </div>
+            <div>
+              <dt data-i18n="contact.address"></dt>
+              <dd><address id="shop-address"></address></dd>
+            </div>
+          </dl>
+          <!-- 地图 (openstreetmap)：把 bbox 和 marker 里的坐标换成真实地址的坐标。
+               marker=纬度,经度；bbox=左经度,下纬度,右经度,上纬度 -->
+          <iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=8.5300%2C47.3720%2C8.5500%2C47.3820&amp;layer=mapnik&amp;marker=47.3769%2C8.5400"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 6. 页脚 -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="logo" href="#top">Lumet</a>
+        <p style="margin-top:10px" data-i18n="footer.tagline"></p>
+      </div>
+      <div>
+        <h3 data-i18n="footer.legal"></h3>
+        <ul>
+          <li><button class="linkbtn" type="button" data-legal="imprint" data-i18n="legal.imprint.title"></button></li>
+          <li><button class="linkbtn" type="button" data-legal="privacy" data-i18n="legal.privacy.title"></button></li>
+          <li><button class="linkbtn" type="button" data-legal="terms" data-i18n="legal.terms.title"></button></li>
+          <li><button class="linkbtn" type="button" data-legal="shipping" data-i18n="legal.shipping.title"></button></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="pay.title"></h3>
+        <ul class="pay-list">
+          <li>TWINT</li><li data-i18n="pay.card"></li><li>Apple Pay</li><li>Google Pay</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p data-i18n="footer.disclaimer"></p>
+      <p>© <span id="year"></span> Lumet. <span data-i18n="footer.rights"></span></p>
+    </div>
+  </div>
+</footer>
+
+<dialog id="legal" aria-labelledby="legal-title">
+  <div class="dlg">
+    <h2 id="legal-title"></h2>
+    <p id="legal-body"></p>
+    <button class="btn btn--primary" type="button" id="legal-close" data-i18n="legal.close"></button>
+  </div>
+</dialog>
+
+<script>
+/* ====================================================================
+   页面逻辑 —— 一般不需要修改
+   ==================================================================== */
+(function () {
+  var MODELS = [
+    { key: "ms", label: "Model S" },
+    { key: "m3", label: "Model 3" },
+    { key: "mx", label: "Model X" },
+    { key: "my", label: "Model Y" },
+    { key: "ct", label: "Cybertruck" }
+  ];
+  var CATEGORIES = ["mats", "screen", "organizer", "sunshade", "charging", "exterior"];
+  var DEFAULT_LANG = "de";
+  var OG_LOCALE = { de: "de_CH", en: "en_GB", fr: "fr_CH", it: "it_CH" };
+
+  var state = { lang: DEFAULT_LANG, model: "all", cat: "all", legal: null };
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- 语言 ---------- */
+  function t(key, vars) {
+    var s = (I18N[state.lang] && I18N[state.lang][key]) || I18N[DEFAULT_LANG][key] || "";
+    if (vars) for (var k in vars) s = s.replace("{" + k + "}", vars[k]);
+    return s;
+  }
+  function loc(obj) { return (obj && (obj[state.lang] || obj[DEFAULT_LANG])) || ""; }
+  function hasLang(code) { return LANGS.some(function (l) { return l.code === code; }); }
+
+  function initialLang() {
+    var saved = null;
+    try { saved = localStorage.getItem("lumet-lang"); } catch (e) {}
+    if (saved && hasLang(saved)) return saved;
+    var nav = (navigator.language || "").slice(0, 2).toLowerCase();
+    return hasLang(nav) ? nav : DEFAULT_LANG;
+  }
+
+  function setLang(code, save) {
+    state.lang = code;
+    if (save) { try { localStorage.setItem("lumet-lang", code); } catch (e) {} }
+    document.documentElement.lang = code;
+    document.title = t("meta.title");
+    setMeta('meta[name="description"]', t("meta.desc"));
+    setMeta('meta[property="og:title"]', t("meta.title"));
+    setMeta('meta[property="og:description"]', t("meta.desc"));
+    setMeta('meta[property="og:locale"]', OG_LOCALE[code] || code);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    $("map").title = t("contact.map");
+    renderLang(); renderFilters(); renderProducts(); renderLegal();
+  }
+  function setMeta(sel, val) { var m = document.querySelector(sel); if (m) m.setAttribute("content", val); }
+
+  function renderLang() {
+    var box = $("lang"); box.innerHTML = "";
+    LANGS.forEach(function (l) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = l.label; b.lang = l.code;
+      b.setAttribute("aria-pressed", String(l.code === state.lang));
+      b.addEventListener("click", function () { setLang(l.code, true); });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- 产品 ---------- */
+  function placeholder() {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#eceff3"/>' +
+      '<g fill="none" stroke="#c2c9d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">' +
+      '<rect x="310" y="225" width="180" height="150" rx="18"/><circle cx="362" cy="277" r="16"/><path d="M322 360l52-52 38 38 28-28 40 42"/></g></svg>';
+    return "data:image/svg+xml," + encodeURIComponent(svg);
+  }
+  function price(n) { return "CHF " + Number(n).toFixed(2); }
+  function years(y) {
+    var m = /^(\d{4})\+$/.exec(y || "");
+    return m ? t("years.from", { y: m[1] }) : (y || "");
+  }
+  function modelLabel(key) {
+    for (var i = 0; i < MODELS.length; i++) if (MODELS[i].key === key) return MODELS[i].label;
+    return key;
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function card(p) {
+    var name = loc(p.name);
+    var li = el("li");
+    var art = el("article", "card");
+
+    var imgBox = el("div", "card__img");
+    var img = document.createElement("img");
+    img.src = p.image || placeholder();
+    img.alt = name; img.loading = "lazy"; img.width = 800; img.height = 600;
+    img.onerror = function () { img.onerror = null; img.src = placeholder(); };
+    imgBox.appendChild(img);
+
+    var body = el("div", "card__body");
+    body.appendChild(el("p", "card__cat", t("cat." + p.category)));
+    body.appendChild(el("h3", null, name));
+    body.appendChild(el("p", "card__desc", loc(p.desc)));
+
+    var fits = el("ul", "fits");
+    fits.setAttribute("aria-label", t("product.fits"));
+    (p.fits || []).forEach(function (f) {
+      fits.appendChild(el("li", null, modelLabel(f.model) + (f.years ? " · " + years(f.years) : "")));
+    });
+    body.appendChild(fits);
+
+    var foot = el("div", "card__foot");
+    var pr = el("p", "price", price(p.price));
+    pr.appendChild(el("small", null, t("product.vat")));
+    var buy = el("a", "btn btn--primary", t("product.buy"));
+    buy.href = p.payLink; buy.target = "_blank"; buy.rel = "noopener";
+    buy.setAttribute("aria-label", t("product.buyLabel", { name: name }));
+    foot.appendChild(pr); foot.appendChild(buy);
+    body.appendChild(foot);
+
+    art.appendChild(imgBox); art.appendChild(body); li.appendChild(art);
+    return li;
+  }
+
+  function renderProducts() {
+    var best = $("best-grid"); best.innerHTML = "";
+    PRODUCTS.filter(function (p) { return p.bestseller; }).slice(0, 6).forEach(function (p) { best.appendChild(card(p)); });
+
+    var list = PRODUCTS.filter(function (p) {
+      var okModel = state.model === "all" || (p.fits || []).some(function (f) { return f.model === state.model; });
+      var okCat = state.cat === "all" || p.category === state.cat;
+      return okModel && okCat;
+    });
+    var grid = $("grid"); grid.innerHTML = "";
+    list.forEach(function (p) { grid.appendChild(card(p)); });
+    $("count").textContent = list.length === 1 ? t("products.count.one") : t("products.count.many", { n: list.length });
+    $("empty").hidden = list.length > 0;
+    grid.hidden = list.length === 0;
+  }
+
+  function renderFilters() {
+    chips($("f-model"), [{ key: "all", label: t("filter.all") }].concat(MODELS), "model");
+    chips($("f-cat"), [{ key: "all", label: t("filter.allCats") }].concat(
+      CATEGORIES.map(function (c) { return { key: c, label: t("cat." + c) }; })), "cat");
+  }
+  function chips(box, items, prop) {
+    box.innerHTML = "";
+    items.forEach(function (it) {
+      var b = el("button", "chip", it.label);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(state[prop] === it.key));
+      b.addEventListener("click", function () { state[prop] = it.key; renderFilters(); renderProducts(); });
+      box.appendChild(b);
+    });
+  }
+  $("reset").addEventListener("click", function () { state.model = "all"; state.cat = "all"; renderFilters(); renderProducts(); });
+
+  /* ---------- 手机菜单 ---------- */
+  var burger = $("burger"), nav = $("nav");
+  function closeNav() { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
+  burger.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", String(open));
+  });
+  nav.addEventListener("click", function (e) { if (e.target.tagName === "A") closeNav(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeNav(); });
+
+  /* ---------- 法律信息弹窗 ---------- */
+  var dlg = $("legal");
+  function renderLegal() {
+    if (!state.legal) return;
+    $("legal-title").textContent = t("legal." + state.legal + ".title");
+    $("legal-body").textContent = t("legal." + state.legal + ".body");
+  }
+  document.querySelectorAll("[data-legal]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.legal = b.getAttribute("data-legal"); renderLegal();
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    });
+  });
+  function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  $("legal-close").addEventListener("click", closeDlg);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
+
+  /* ---------- 联系表单（Netlify Forms） ---------- */
+  var form = $("form");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = $("send");
+    $("form-ok").hidden = true; $("form-err").hidden = true;
+    btn.disabled = true; btn.textContent = t("form.sending");
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString()
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      form.reset(); $("form-ok").hidden = false;
+    }).catch(function () {
+      $("form-err").hidden = false;
+    }).then(function () {
+      btn.disabled = false; btn.textContent = t("form.send");
+    });
+  });
+
+  /* ---------- 店铺信息 ---------- */
+  var mail = $("shop-email");
+  mail.href = "mailto:" + SHOP.email; mail.textContent = SHOP.email;
+  var addr = $("shop-address");
+  SHOP.addressLines.forEach(function (line, i) {
+    if (i) addr.appendChild(document.createElement("br"));
+    addr.appendChild(document.createTextNode(line));
+  });
+  $("year").textContent = new Date().getFullYear();
+
+  setLang(initialLang(), false);
+})();
+</script>
+</body>
+</html>
