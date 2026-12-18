@@ -226,6 +226,21 @@ var I18N = {
     "hero.title": "Premium-Zubehör für jedes Tesla-Modell",
     "hero.text": "Sorgfältig ausgewählt, passgenau für Ihr Modell und Baujahr, geliefert aus der Schweiz.",
     "hero.cta": "Jetzt entdecken",
+    "hero.cta2": "Mein Modell wählen",
+
+    "models.title": "Nach Modell einkaufen",
+    "models.text": "Wählen Sie Ihr Fahrzeug und sehen Sie nur Zubehör, das passt.",
+    "cats.title": "Nach Kategorie stöbern",
+    "cats.text": "Vom Innenraum bis zur Felge: alles für den Alltag mit Ihrem Fahrzeug.",
+    "band.eyebrow": "Unser Anspruch",
+    "band.title": "Passgenau statt ungefähr.",
+    "band.text": "Jedes Produkt wählen wir für ein bestimmtes Modell und Baujahr aus und prüfen es selbst, bevor es ins Sortiment kommt.",
+    "band.s1.num": "1–3",
+    "band.s1.label": "Werktage Lieferzeit",
+    "band.s2.num": "14",
+    "band.s2.label": "Tage Rückgaberecht",
+    "band.s3.num": "5",
+    "band.s3.label": "Modelle, ein Sortiment",
 
     "usp.1.title": "Schneller Versand in der Schweiz",
     "usp.1.text": "Versand ab Schweizer Lager, in der Regel in 1–3 Werktagen bei Ihnen.",
@@ -333,6 +348,21 @@ var I18N = {
     "hero.title": "Premium accessories for every Tesla model",
     "hero.text": "Carefully selected, made to fit your model and year, shipped from Switzerland.",
     "hero.cta": "Shop now",
+    "hero.cta2": "Choose my model",
+
+    "models.title": "Shop by model",
+    "models.text": "Choose your vehicle and see only accessories that fit.",
+    "cats.title": "Browse by category",
+    "cats.text": "From the cabin to the rims: everything for everyday life with your car.",
+    "band.eyebrow": "Our standard",
+    "band.title": "A precise fit, not a rough guess.",
+    "band.text": "We select every product for a specific model and year, and test it ourselves before it joins the range.",
+    "band.s1.num": "1–3",
+    "band.s1.label": "working days delivery",
+    "band.s2.num": "14",
+    "band.s2.label": "days to return",
+    "band.s3.num": "5",
+    "band.s3.label": "models, one range",
 
     "usp.1.title": "Fast shipping within Switzerland",
     "usp.1.text": "Shipped from our Swiss warehouse, usually with you in 1–3 working days.",
@@ -496,7 +526,15 @@ section[id] { scroll-margin-top: var(--header-h); }
 .btn[disabled] { opacity: .6; cursor: default; }
 
 /* ---------- 顶部导航 ---------- */
-.header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--line); }
+.header { position: fixed; left: 0; right: 0; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--line); transition: background-color .2s, border-color .2s; }
+/* 页面在最顶部时，导航栏透明地叠在深色首屏上 */
+.header.is-top:not(.menu-open) { background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.header.is-top:not(.menu-open) .logo, .header.is-top:not(.menu-open) .nav a { color: #fff; }
+.header.is-top:not(.menu-open) .nav a:hover { background: rgba(255,255,255,.12); }
+.header.is-top:not(.menu-open) .lang { border-color: rgba(255,255,255,.3); }
+.header.is-top:not(.menu-open) .lang button { color: #c9d5ea; }
+.header.is-top:not(.menu-open) .lang button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+.header.is-top:not(.menu-open) .burger span, .header.is-top:not(.menu-open) .burger span::before, .header.is-top:not(.menu-open) .burger span::after { background: #fff; }
 .header .wrap { display: flex; align-items: center; height: var(--header-h); gap: 16px; }
 .logo { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--navy); text-decoration: none; margin-right: auto; }
 .nav { display: flex; gap: 4px; }
@@ -521,12 +559,49 @@ section[id] { scroll-margin-top: var(--header-h); }
 }
 
 /* ---------- 首页 Hero ---------- */
-.hero { background: radial-gradient(120% 140% at 85% 0%, #1a3f77 0%, var(--navy) 55%); color: #fff; }
-.hero .wrap { padding-top: clamp(72px, 12vw, 150px); padding-bottom: clamp(72px, 12vw, 150px); }
-.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #a9bfe6; }
-.hero h1 { font-size: clamp(36px, 6.4vw, 68px); font-weight: 650; max-width: 14em; margin-top: 18px; }
-.hero p.lead { margin-top: 20px; max-width: 34em; font-size: clamp(17px, 2vw, 20px); color: #d3ddef; }
-.hero .btn { margin-top: 36px; min-height: 52px; padding: 0 32px; font-size: 16px; }
+.hero { position: relative; overflow: hidden; isolation: isolate; background: #050f22; color: #fff; text-align: center; display: flex; align-items: center; min-height: 640px; min-height: min(100svh, 900px); }
+/* 底部的蓝色光晕 */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(70% 55% at 50% 100%, rgba(52,116,255,.42) 0%, rgba(52,116,255,0) 70%), radial-gradient(40% 30% at 50% 0%, rgba(120,160,255,.10), transparent 70%); }
+/* 发光的弧形“地平线” */
+.hero::after { content: ""; position: absolute; z-index: -1; left: 50%; top: calc(100% - clamp(70px, 11vw, 150px)); width: max(1500px, 170vw); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #050f22 82%, #081a3a 100%); border-top: 1px solid rgba(170,205,255,.75); box-shadow: 0 -18px 70px rgba(64,128,255,.55), 0 -2px 14px rgba(190,220,255,.6), inset 0 24px 60px rgba(64,128,255,.28); }
+.hero .wrap { width: 100%; padding-top: calc(var(--header-h) + 56px); padding-bottom: clamp(130px, 20vw, 230px); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #a9bfe6; }
+.hero h1 { font-size: clamp(40px, 7.2vw, 88px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; max-width: 12em; margin: 22px auto 0; }
+.hero p.lead { margin: 24px auto 0; max-width: 32em; font-size: clamp(17px, 2vw, 21px); color: #b7c5de; }
+.hero__cta { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.hero .btn { min-height: 54px; padding: 0 34px; font-size: 16px; }
+.btn--ondark { background: transparent; border-color: rgba(255,255,255,.35); color: #fff; }
+.btn--ondark:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
+
+/* ---------- 首页：车型入口 / 分类入口 ---------- */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.tile { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; height: 100%; min-height: 132px; padding: 20px; border-radius: var(--radius); background: var(--soft); border: 1px solid transparent; text-decoration: none; color: var(--text); transition: border-color .15s, background-color .15s; }
+.tile:hover { border-color: var(--navy); background: #fff; }
+.tile__top { display: flex; justify-content: space-between; align-items: flex-start; color: var(--navy); }
+.tile__top svg { width: 26px; height: 26px; flex: none; }
+.tile__top .tile__arrow { width: 20px; height: 20px; margin-left: auto; transition: transform .15s; }
+.tile:hover .tile__arrow { transform: translateX(3px); }
+.tile__name { display: block; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; }
+.tile__count { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+.tiles--models li:last-child { grid-column: 1 / -1; }
+@media (min-width: 720px) { .tiles { gap: 16px; } .tiles--cats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .tiles--models { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tiles--models li:last-child { grid-column: auto; }
+  .tiles--models .tile { min-height: 190px; }
+  .tiles--models .tile__name { font-size: 22px; }
+}
+
+/* ---------- 首页：深色品牌横幅 ---------- */
+.band { background: var(--navy); color: #fff; }
+.band .wrap { display: grid; gap: 48px; }
+@media (min-width: 900px) { .band .wrap { grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: end; } }
+.band h2 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 600; letter-spacing: -0.03em; margin-top: 16px; }
+.band__text { margin-top: 18px; color: #b7c5de; font-size: 17px; max-width: 30em; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
+.stats li { border-top: 1px solid rgba(255,255,255,.22); padding-top: 16px; }
+.stats__num { display: block; font-size: clamp(30px, 4.5vw, 48px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
+.stats__label { display: block; margin-top: 8px; font-size: 14px; color: #b7c5de; }
 
 .usps { display: grid; gap: 28px; padding: 48px 0; border-bottom: 1px solid var(--line); }
 @media (min-width: 760px) { .usps { grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 64px 0; } }
@@ -645,7 +720,7 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
 <body>
 <a class="skip" href="#main" data-i18n="skip"></a>
 
-<header class="header">
+<header class="header is-top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Lumet">Lumet</a>
     <nav class="nav" id="nav" aria-label="Hauptnavigation">
@@ -667,7 +742,10 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
       <p class="eyebrow" data-i18n="hero.eyebrow"></p>
       <h1 data-i18n="hero.title"></h1>
       <p class="lead" data-i18n="hero.text"></p>
-      <a class="btn btn--light" href="#produkte" data-i18n="hero.cta"></a>
+      <div class="hero__cta">
+        <a class="btn btn--light" href="#produkte" data-i18n="hero.cta"></a>
+        <a class="btn btn--ondark" href="#modelle" data-i18n="hero.cta2"></a>
+      </div>
     </div>
   </section>
 
@@ -688,7 +766,18 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
     </div>
   </div>
 
-  <section class="section" id="bestseller" aria-labelledby="best-h">
+  <!-- 按车型进入 -->
+  <section class="section" id="modelle" aria-labelledby="models-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="models-h" data-i18n="models.title"></h2>
+        <p data-i18n="models.text"></p>
+      </div>
+      <ul class="tiles tiles--models" id="model-tiles"></ul>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="bestseller" aria-labelledby="best-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="best-h" data-i18n="best.title"></h2>
@@ -696,6 +785,33 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
       </div>
       <ul class="grid" id="best-grid"></ul>
       <p class="center"><a class="btn btn--ghost" href="#produkte" data-i18n="best.all"></a></p>
+    </div>
+  </section>
+
+  <!-- 深色品牌横幅：三个数字和 FAQ 里的政策一致，改政策时这里的文字也要改 -->
+  <section class="section band" aria-labelledby="band-h">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" data-i18n="band.eyebrow"></p>
+        <h2 id="band-h" data-i18n="band.title"></h2>
+        <p class="band__text" data-i18n="band.text"></p>
+      </div>
+      <ul class="stats">
+        <li><span class="stats__num" data-i18n="band.s1.num"></span><span class="stats__label" data-i18n="band.s1.label"></span></li>
+        <li><span class="stats__num" data-i18n="band.s2.num"></span><span class="stats__label" data-i18n="band.s2.label"></span></li>
+        <li><span class="stats__num" data-i18n="band.s3.num"></span><span class="stats__label" data-i18n="band.s3.label"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 按分类进入 -->
+  <section class="section" id="kategorien" aria-labelledby="cats-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cats-h" data-i18n="cats.title"></h2>
+        <p data-i18n="cats.text"></p>
+      </div>
+      <ul class="tiles tiles--cats" id="cat-tiles"></ul>
     </div>
   </section>
 
@@ -916,7 +1032,7 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
     document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
     $("map").title = t("contact.map");
-    renderLang(); renderFilters(); renderProducts(); renderLegal();
+    renderLang(); renderHome(); renderFilters(); renderProducts(); renderLegal();
   }
   function setMeta(sel, val) { var m = document.querySelector(sel); if (m) m.setAttribute("content", val); }
 
@@ -1007,6 +1123,47 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
     grid.hidden = list.length === 0;
   }
 
+  /* ---------- 首页的车型 / 分类入口 ---------- */
+  var ICON_ARROW = '<path d="M5 12h14M13 6l6 6-6 6"/>';
+  var CAT_ICONS = {
+    mats: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h8"/>',
+    screen: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/>',
+    organizer: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 11h18M10 11v8"/>',
+    sunshade: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+    charging: '<path d="M13 2L5 13h6l-1 9 8-11h-6l1-9z"/>',
+    exterior: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>'
+  };
+  function icon(paths, cls) {
+    return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+  }
+  function countText(n) { return n === 1 ? t("products.count.one") : t("products.count.many", { n: n }); }
+  function tile(label, n, iconPaths, onPick) {
+    var li = el("li");
+    var a = el("a", "tile");
+    a.href = "#produkte";
+    var top = el("span", "tile__top");
+    top.innerHTML = (iconPaths ? icon(iconPaths) : "") + icon(ICON_ARROW, "tile__arrow");
+    var txt = el("span");
+    txt.appendChild(el("span", "tile__name", label));
+    txt.appendChild(el("span", "tile__count", countText(n)));
+    a.appendChild(top); a.appendChild(txt);
+    a.addEventListener("click", function () { onPick(); renderFilters(); renderProducts(); });
+    li.appendChild(a);
+    return li;
+  }
+  function renderHome() {
+    var mt = $("model-tiles"); mt.innerHTML = "";
+    MODELS.forEach(function (m) {
+      var n = PRODUCTS.filter(function (p) { return (p.fits || []).some(function (f) { return f.model === m.key; }); }).length;
+      mt.appendChild(tile(m.label, n, null, function () { state.model = m.key; state.cat = "all"; }));
+    });
+    var ct = $("cat-tiles"); ct.innerHTML = "";
+    CATEGORIES.forEach(function (c) {
+      var n = PRODUCTS.filter(function (p) { return p.category === c; }).length;
+      ct.appendChild(tile(t("cat." + c), n, CAT_ICONS[c], function () { state.cat = c; state.model = "all"; }));
+    });
+  }
+
   function renderFilters() {
     chips($("f-model"), [{ key: "all", label: t("filter.all") }].concat(MODELS), "model");
     chips($("f-cat"), [{ key: "all", label: t("filter.allCats") }].concat(
@@ -1026,11 +1183,16 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
 
   /* ---------- 手机菜单 ---------- */
   var burger = $("burger"), nav = $("nav");
-  function closeNav() { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
+  var header = document.querySelector(".header");
+  function closeNav() { nav.classList.remove("open"); header.classList.remove("menu-open"); burger.setAttribute("aria-expanded", "false"); }
   burger.addEventListener("click", function () {
     var open = nav.classList.toggle("open");
+    header.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", String(open));
   });
+  function onScroll() { header.classList.toggle("is-top", window.scrollY < 24); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
   nav.addEventListener("click", function (e) { if (e.target.tagName === "A") closeNav(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeNav(); });
 
