@@ -311,6 +311,21 @@ var I18N = {
 
     "contact.title": "Kontakt",
     "contact.text": "Fragen zu einem Produkt oder zur Kompatibilität? Schreiben Sie uns, wir melden uns in der Regel innerhalb eines Werktags.",
+    "form.topic": "Worum geht es?",
+    "form.topic.product": "Produktfrage",
+    "form.topic.fit": "Kompatibilität",
+    "form.topic.order": "Bestellung & Versand",
+    "form.topic.return": "Rückgabe",
+    "form.topic.other": "Anderes",
+    "form.year": "Baujahr",
+    "form.optional": "optional",
+    "form.message.ph": "Wie können wir Ihnen helfen?",
+    "form.privacy": "Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten.",
+    "form.done.title": "Vielen Dank!",
+    "form.done.text": "Ihre Nachricht ist bei uns angekommen. Wir melden uns in der Regel innerhalb eines Werktags.",
+    "form.done.again": "Weitere Nachricht senden",
+    "contact.reply": "Antwortzeit",
+    "contact.reply.text": "In der Regel innerhalb eines Werktags",
     "form.name": "Name",
     "form.email": "E-Mail",
     "form.model": "Fahrzeugmodell",
@@ -319,7 +334,6 @@ var I18N = {
     "form.message": "Nachricht",
     "form.send": "Nachricht senden",
     "form.sending": "Wird gesendet …",
-    "form.success": "Vielen Dank! Ihre Nachricht ist bei uns angekommen.",
     "form.error": "Die Nachricht konnte nicht gesendet werden. Bitte schreiben Sie uns direkt per E-Mail.",
     "contact.email": "E-Mail",
     "contact.address": "Adresse",
@@ -437,6 +451,21 @@ var I18N = {
 
     "contact.title": "Contact",
     "contact.text": "Questions about a product or compatibility? Write to us and we will usually reply within one working day.",
+    "form.topic": "What is it about?",
+    "form.topic.product": "Product question",
+    "form.topic.fit": "Compatibility",
+    "form.topic.order": "Order & shipping",
+    "form.topic.return": "Returns",
+    "form.topic.other": "Other",
+    "form.year": "Year",
+    "form.optional": "optional",
+    "form.message.ph": "How can we help you?",
+    "form.privacy": "We only use your details to answer your enquiry.",
+    "form.done.title": "Thank you!",
+    "form.done.text": "We have received your message and will usually reply within one working day.",
+    "form.done.again": "Send another message",
+    "contact.reply": "Response time",
+    "contact.reply.text": "Usually within one working day",
     "form.name": "Name",
     "form.email": "Email",
     "form.model": "Vehicle model",
@@ -445,7 +474,6 @@ var I18N = {
     "form.message": "Message",
     "form.send": "Send message",
     "form.sending": "Sending …",
-    "form.success": "Thank you! We have received your message.",
     "form.error": "Your message could not be sent. Please email us directly.",
     "contact.email": "Email",
     "contact.address": "Address",
@@ -516,6 +544,7 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 section[id] { scroll-margin-top: var(--header-h); }
+[hidden] { display: none !important; }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 /* ---------- 适配保护：防止任何内容把页面撑得比屏幕宽 ----------
@@ -718,23 +747,60 @@ ul.paylogos { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin
 .faq details p { padding: 0 40px 22px 0; color: var(--muted); }
 
 /* ---------- 联系 ---------- */
-.contact { display: grid; gap: 40px; }
-@media (min-width: 900px) { .contact { grid-template-columns: 1fr 1fr; gap: 64px; } }
-.form { display: grid; gap: 16px; }
-.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-.field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #cdd4dd; border-radius: var(--radius-sm); background: #fff; font-size: 16px; }
-.field textarea { min-height: 140px; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.contact > * { min-width: 0; }
+.contact__head h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 650; }
+.contact__head p { margin-top: 12px; color: var(--muted); font-size: 17px; max-width: 30em; }
+@media (min-width: 900px) {
+  .contact { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; gap: 40px 72px; }
+  .contact__head { grid-column: 1; grid-row: 1; }
+  .contact__info { grid-column: 1; grid-row: 2; }
+  .contact__form { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+}
+.formcard { background: var(--soft); border-radius: 20px; padding: 20px; }
+@media (min-width: 720px) { .formcard { padding: 36px; } }
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.form__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+@media (min-width: 560px) { .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+.field { min-width: 0; border: 0; padding: 0; margin: 0; }
+.field label, .field legend { display: block; padding: 0; font-size: 14px; font-weight: 600; margin-bottom: 7px; }
+.field .opt { font-weight: 400; color: var(--muted); }
+.field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #d5dbe3; border-radius: var(--radius-sm); background-color: #fff; font-size: 16px; transition: border-color .15s, box-shadow .15s; }
+.field select { -webkit-appearance: none; appearance: none; cursor: pointer; padding-right: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230b1f3a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 8px; }
+.field select:disabled { color: #9aa4b2; background-color: #f8f9fb; cursor: default; opacity: 1; }
+.field textarea { min-height: 140px; resize: vertical; display: block; }
+.field ::placeholder { color: #9aa4b2; }
+.field input:hover, .field select:hover:not(:disabled), .field textarea:hover { border-color: #b3bdca; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 0; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(31,95,209,.18); }
+.field input:user-invalid, .field select:user-invalid, .field textarea:user-invalid { border-color: #c0392b; }
+/* “咨询类型”的圆角选项 */
+.topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.topics label { position: relative; margin: 0; }
+.topics input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.topics span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid #d5dbe3; border-radius: var(--pill); background: #fff; font-size: 14px; font-weight: 500; transition: border-color .15s, background-color .15s, color .15s; }
+.topics label:hover span { border-color: var(--navy); }
+.topics input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+.topics input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 4px; }
+.form__note { flex: 1 1 220px; display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.form__note svg { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+.textlink { background: none; border: 0; padding: 0; font-size: inherit; color: var(--navy); text-decoration: underline; cursor: pointer; }
 .hp { position: absolute; left: -9999px; }
 .form__msg { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 15px; }
-.form__msg--ok { background: #e7f5ec; color: #14532d; }
 .form__msg--err { background: #fdecec; color: #8a1c1c; }
-.info { display: grid; gap: 24px; align-content: start; }
-.info dl { margin: 0; display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
-.info dt { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
-.info dd { margin: 0; overflow-wrap: anywhere; }
-.info address { font-style: normal; }
-.map { border: 0; width: 100%; height: 300px; border-radius: var(--radius); background: var(--soft); display: block; }
+.done { text-align: center; padding: 48px 8px; }
+.done svg { width: 56px; height: 56px; margin: 0 auto 18px; color: #1a7f4b; }
+.done h3 { font-size: 24px; font-weight: 650; }
+.done p { margin: 10px auto 0; max-width: 26em; color: var(--muted); }
+.done .btn { margin-top: 28px; }
+.cinfo { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.cinfo li { display: flex; gap: 14px; align-items: flex-start; }
+.cinfo li > div { min-width: 0; }
+.cinfo svg { flex: none; width: 44px; height: 44px; padding: 11px; border-radius: var(--radius-sm); background: var(--soft); color: var(--navy); }
+.cinfo__label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.cinfo a { overflow-wrap: anywhere; }
+.cinfo address { font-style: normal; }
+.map { border: 0; width: 100%; height: 260px; border-radius: var(--radius); background: var(--soft); display: block; }
 
 /* ---------- 页脚 ---------- */
 .footer { background: var(--navy); color: #c9d5ea; padding: 56px 0 32px; font-size: 15px; }
@@ -931,55 +997,92 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
   <!-- 5. 联系 -->
   <section class="section" id="kontakt" aria-labelledby="contact-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="contact-h" data-i18n="contact.title"></h2>
-        <p data-i18n="contact.text"></p>
-      </div>
       <div class="contact">
-        <!-- Netlify Forms：部署到 Netlify 后，留言会自动出现在 Netlify 后台的 Forms 里 -->
-        <form class="form" id="form" name="kontakt" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="kontakt">
-          <p class="hp" aria-hidden="true"><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-          <div class="field">
-            <label for="c-name" data-i18n="form.name"></label>
-            <input id="c-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="c-email" data-i18n="form.email"></label>
-            <input id="c-email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="c-model" data-i18n="form.model"></label>
-            <select id="c-model" name="modell" required>
-              <option value="" data-i18n="form.model.choose"></option>
-              <option>Model S</option>
-              <option>Model 3</option>
-              <option>Model X</option>
-              <option>Model Y</option>
-              <option>Cybertruck</option>
-              <option value="Anderes" data-i18n="form.model.other"></option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="c-msg" data-i18n="form.message"></label>
-            <textarea id="c-msg" name="nachricht" required></textarea>
-          </div>
-          <div><button class="btn btn--primary" type="submit" id="send" data-i18n="form.send"></button></div>
-          <p class="form__msg form__msg--ok" id="form-ok" role="status" hidden data-i18n="form.success"></p>
-          <p class="form__msg form__msg--err" id="form-err" role="alert" hidden data-i18n="form.error"></p>
-        </form>
+        <div class="contact__head">
+          <h2 id="contact-h" data-i18n="contact.title"></h2>
+          <p data-i18n="contact.text"></p>
+        </div>
 
-        <div class="info">
-          <dl>
-            <div>
-              <dt data-i18n="contact.email"></dt>
-              <dd><a id="shop-email" href="#"></a></dd>
+        <div class="contact__form formcard">
+          <!-- Netlify Forms：部署到 Netlify 后，留言会自动出现在 Netlify 后台的 Forms 里 -->
+          <form class="form" id="form" name="kontakt" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="kontakt">
+            <p class="hp" aria-hidden="true"><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+            <fieldset class="field">
+              <legend data-i18n="form.topic"></legend>
+              <div class="topics">
+                <label><input type="radio" name="anliegen" value="Produktfrage" checked><span data-i18n="form.topic.product"></span></label>
+                <label><input type="radio" name="anliegen" value="Kompatibilität"><span data-i18n="form.topic.fit"></span></label>
+                <label><input type="radio" name="anliegen" value="Bestellung &amp; Versand"><span data-i18n="form.topic.order"></span></label>
+                <label><input type="radio" name="anliegen" value="Rückgabe"><span data-i18n="form.topic.return"></span></label>
+                <label><input type="radio" name="anliegen" value="Anderes"><span data-i18n="form.topic.other"></span></label>
+              </div>
+            </fieldset>
+            <div class="form__row">
+              <div class="field">
+                <label for="c-name" data-i18n="form.name"></label>
+                <input id="c-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="c-email" data-i18n="form.email"></label>
+                <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@beispiel.ch" required>
+              </div>
             </div>
-            <div>
-              <dt data-i18n="contact.address"></dt>
-              <dd><address id="shop-address"></address></dd>
+            <div class="form__row">
+              <div class="field">
+                <label for="c-model" data-i18n="form.model"></label>
+                <select id="c-model" name="modell" required>
+                  <option value="" data-i18n="form.model.choose"></option>
+                  <option>Model S</option>
+                  <option>Model 3</option>
+                  <option>Model X</option>
+                  <option>Model Y</option>
+                  <option>Cybertruck</option>
+                  <option value="Anderes" data-i18n="form.model.other"></option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="c-year"><span data-i18n="form.year"></span> <span class="opt">(<span data-i18n="form.optional"></span>)</span></label>
+                <select id="c-year" name="baujahr"></select>
+              </div>
             </div>
-          </dl>
+            <div class="field">
+              <label for="c-msg" data-i18n="form.message"></label>
+              <textarea id="c-msg" name="nachricht" data-i18n-ph="form.message.ph" required></textarea>
+            </div>
+            <p class="form__msg form__msg--err" id="form-err" role="alert" hidden data-i18n="form.error"></p>
+            <div class="form__foot">
+              <button class="btn btn--primary" type="submit" id="send" data-i18n="form.send"></button>
+              <p class="form__note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                <span><span data-i18n="form.privacy"></span> <button class="textlink" type="button" data-legal="privacy" data-i18n="legal.privacy.title"></button></span>
+              </p>
+            </div>
+          </form>
+          <!-- 发送成功后显示 -->
+          <div class="done" id="form-done" role="status" tabindex="-1" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>
+            <h3 data-i18n="form.done.title"></h3>
+            <p data-i18n="form.done.text"></p>
+            <button class="btn btn--ghost" type="button" id="form-again" data-i18n="form.done.again"></button>
+          </div>
+        </div>
+
+        <div class="contact__info">
+          <ul class="cinfo">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <div><span class="cinfo__label" data-i18n="contact.email"></span><a id="shop-email" href="#"></a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><span class="cinfo__label" data-i18n="contact.reply"></span><span data-i18n="contact.reply.text"></span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <div><span class="cinfo__label" data-i18n="contact.address"></span><address id="shop-address"></address></div>
+            </li>
+          </ul>
           <!-- 地图 (openstreetmap)：把 bbox 和 marker 里的坐标换成真实地址的坐标。
                marker=纬度,经度；bbox=左经度,下纬度,右经度,上纬度 -->
           <iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer"
@@ -1075,6 +1178,7 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
     setMeta('meta[property="og:description"]', t("meta.desc"));
     setMeta('meta[property="og:locale"]', OG_LOCALE[code] || code);
     document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
     $("map").title = t("contact.map");
     renderLang(); renderHome(); renderFilters(); renderProducts(); renderLegal();
@@ -1246,6 +1350,7 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
     $("v-year").disabled = !m;
     $("f-year-wrap").hidden = !m;
     try { localStorage.setItem("lumet-vehicle", JSON.stringify({ model: state.model, year: state.year })); } catch (e) {}
+    syncContact();
   }
   function pickYear() { state.year = this.value === "all" ? "all" : Number(this.value); renderFilters(); renderProducts(); }
   $("v-model").addEventListener("change", function () { state.model = this.value; renderFilters(); renderProducts(); });
@@ -1304,11 +1409,31 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
   dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
 
   /* ---------- 联系表单（Netlify Forms） ---------- */
-  var form = $("form");
+  var form = $("form"), formDone = $("form-done"), cModel = $("c-model"), cYear = $("c-year");
+  var formTouched = false;   /* 顾客自己改过表单里的车型后，就不再跟着选车栏自动填 */
+  function contactYears(keep) {
+    var m = null;
+    MODELS.forEach(function (x) { if (x.label === cModel.value) m = x; });
+    var items = [{ key: "", label: t("form.model.choose") }];
+    if (m) for (var y = THIS_YEAR; y >= m.from; y--) items.push({ key: String(y), label: String(y) });
+    fillSelect(cYear, items, keep || "");
+    if (cYear.selectedIndex < 0) cYear.value = "";
+    cYear.disabled = !m;
+  }
+  /* 把顾客在选车栏里选的车型和年份自动填进表单 */
+  function syncContact() {
+    if (formTouched) { contactYears(cYear.value); return; }
+    var m = modelByKey(state.model);
+    cModel.value = m ? m.label : "";
+    contactYears(m && state.year !== "all" ? String(state.year) : "");
+  }
+  cModel.addEventListener("change", function () { formTouched = true; contactYears(""); });
+  cYear.addEventListener("change", function () { formTouched = true; });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var btn = $("send");
-    $("form-ok").hidden = true; $("form-err").hidden = true;
+    $("form-err").hidden = true;
     btn.disabled = true; btn.textContent = t("form.sending");
     fetch("/", {
       method: "POST",
@@ -1316,13 +1441,15 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
       body: new URLSearchParams(new FormData(form)).toString()
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
-      form.reset(); $("form-ok").hidden = false;
+      form.reset(); formTouched = false; syncContact();
+      form.hidden = true; formDone.hidden = false; formDone.focus();
     }).catch(function () {
       $("form-err").hidden = false;
     }).then(function () {
       btn.disabled = false; btn.textContent = t("form.send");
     });
   });
+  $("form-again").addEventListener("click", function () { formDone.hidden = true; form.hidden = false; $("c-name").focus(); });
 
   /* ---------- 付款方式标志 ----------
      要增加或去掉一种付款方式：在下面的 PAY_LOGOS 里加一段或删一段。
