@@ -303,7 +303,7 @@ var I18N = {
     "faq.delivery.q": "Wie lange dauert die Lieferung?",
     "faq.delivery.a": "Lagerware versenden wir innerhalb von 1–2 Werktagen mit der Schweizerischen Post. Die Lieferung erfolgt in der Regel in 1–3 Werktagen. (Platzhalter)",
     "faq.payment.q": "Welche Zahlungsarten akzeptieren Sie?",
-    "faq.payment.a": "Sie können mit TWINT, Kreditkarte, Apple Pay und Google Pay bezahlen. Die Zahlung wird sicher über den Schweizer Zahlungsanbieter Payrexx abgewickelt.",
+    "faq.payment.a": "Sie können mit TWINT, Kreditkarte (Visa, Mastercard), Apple Pay, Google Pay und PayPal bezahlen. Die Zahlung wird sicher über den Schweizer Zahlungsanbieter Payrexx abgewickelt.",
     "faq.returns.q": "Kann ich Artikel zurückgeben oder umtauschen?",
     "faq.returns.a": "Ja. Unbenutzte Artikel in Originalverpackung können Sie innerhalb von 14 Tagen nach Erhalt zurückgeben oder umtauschen. Schreiben Sie uns kurz vor der Rücksendung. (Platzhalter)",
     "faq.fit.q": "Wie weiss ich, ob ein Produkt zu meinem Fahrzeug passt?",
@@ -429,7 +429,7 @@ var I18N = {
     "faq.delivery.q": "How long does delivery take?",
     "faq.delivery.a": "In-stock items are dispatched within 1–2 working days with Swiss Post. Delivery usually takes 1–3 working days. (Placeholder)",
     "faq.payment.q": "Which payment methods do you accept?",
-    "faq.payment.a": "You can pay with TWINT, credit card, Apple Pay and Google Pay. Payments are processed securely by the Swiss payment provider Payrexx.",
+    "faq.payment.a": "You can pay with TWINT, credit card (Visa, Mastercard), Apple Pay, Google Pay and PayPal. Payments are processed securely by the Swiss payment provider Payrexx.",
     "faq.returns.q": "Can I return or exchange an item?",
     "faq.returns.a": "Yes. Unused items in their original packaging can be returned or exchanged within 14 days of receipt. Please send us a short message before returning. (Placeholder)",
     "faq.fit.q": "How do I know whether a product fits my car?",
@@ -676,7 +676,10 @@ section[id] { scroll-margin-top: var(--header-h); }
 .pay { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .pay__title { font-size: 14px; color: var(--muted); }
 .pay ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.pay li { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; background: #fff; }
+/* 付款方式的标志（产品区下方和页脚共用） */
+ul.paylogos { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.paylogos li { display: block; line-height: 0; }
+.paylogos svg { display: block; width: 58px; height: 38px; }
 
 /* ---------- 关于我们 ---------- */
 .about { display: grid; gap: 40px; }
@@ -729,8 +732,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .footer .linkbtn { background: none; border: 0; padding: 6px 0; color: #e6ecf7; cursor: pointer; text-align: left; font-size: 15px; }
 .footer .linkbtn:hover { text-decoration: underline; }
-.footer .pay-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.footer .pay-list li { border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; color: #fff; }
+.footer ul.paylogos { display: flex; gap: 8px; }
 .footer__bottom { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14); display: grid; gap: 10px; font-size: 13px; color: #9fb2d3; }
 
 /* ---------- 法律信息弹窗 ---------- */
@@ -872,9 +874,7 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
       </div>
       <div class="pay">
         <span class="pay__title" data-i18n="pay.title"></span>
-        <ul>
-          <li>TWINT</li><li data-i18n="pay.card"></li><li>Apple Pay</li><li>Google Pay</li>
-        </ul>
+        <ul class="paylogos" data-paylogos></ul>
       </div>
     </div>
   </section>
@@ -996,9 +996,7 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
       </div>
       <div>
         <h3 data-i18n="pay.title"></h3>
-        <ul class="pay-list">
-          <li>TWINT</li><li data-i18n="pay.card"></li><li>Apple Pay</li><li>Google Pay</li>
-        </ul>
+        <ul class="paylogos" data-paylogos></ul>
       </div>
     </div>
     <div class="footer__bottom">
@@ -1312,6 +1310,27 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
       btn.disabled = false; btn.textContent = t("form.send");
     });
   });
+
+  /* ---------- 付款方式标志 ----------
+     要增加或去掉一种付款方式：在下面的 PAY_LOGOS 里加一段或删一段。
+     这些是简化绘制的标志；想换成官方标志文件时，把对应的 svg 换成
+     <img src="images/xxx.svg" alt="名称" width="58" height="38"> 即可。 */
+  var PAY_FONT = 'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"';
+  function payBadge(name, inner, bg) {
+    return '<li><svg viewBox="0 0 58 38" role="img" aria-label="' + name + '"><title>' + name + '</title>' +
+      '<rect x=".5" y=".5" width="57" height="37" rx="7" fill="' + (bg || "#fff") + '" stroke="' + (bg || "#dfe4ea") + '"/>' + inner + '</svg></li>';
+  }
+  var PAY_LOGOS = [
+    payBadge("TWINT", '<text x="29" y="23.8" text-anchor="middle" ' + PAY_FONT + ' font-size="12.5" font-weight="800" letter-spacing=".6" fill="#fff">TWINT</text>', "#000"),
+    payBadge("Visa", '<text x="29" y="25" text-anchor="middle" ' + PAY_FONT + ' font-size="17" font-weight="900" font-style="italic" letter-spacing=".3" fill="#1434CB">VISA</text>'),
+    payBadge("Mastercard", '<circle cx="23" cy="19" r="9" fill="#EB001B"/><circle cx="35" cy="19" r="9" fill="#F79E1B"/><path d="M29 12.29a9 9 0 0 1 0 13.42a9 9 0 0 1 0-13.42z" fill="#FF5F00"/>'),
+    payBadge("Apple Pay", '<g transform="translate(9 10.6) scale(.62)"><path fill="#000" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></g>' +
+      '<text x="26.5" y="24.6" ' + PAY_FONT + ' font-size="14.5" font-weight="600" fill="#000">Pay</text>'),
+    payBadge("Google Pay", '<g transform="translate(7.5 11) scale(.67)"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></g>' +
+      '<text x="26.5" y="24.6" ' + PAY_FONT + ' font-size="14.5" font-weight="500" fill="#5F6368">Pay</text>'),
+    payBadge("PayPal", '<text x="29" y="24.4" text-anchor="middle" ' + PAY_FONT + ' font-size="14.5" font-weight="800" font-style="italic"><tspan fill="#003087">Pay</tspan><tspan fill="#0070E0">Pal</tspan></text>')
+  ].join("");
+  document.querySelectorAll("[data-paylogos]").forEach(function (ul) { ul.innerHTML = PAY_LOGOS; });
 
   /* ---------- 店铺信息 ---------- */
   var mail = $("shop-email");
