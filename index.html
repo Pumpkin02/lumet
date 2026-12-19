@@ -28,8 +28,11 @@
                   [ { model: "m3", years: "2017–2023" }, { model: "my", years: "ab 2020" } ]
                 model 只能填： "ms"=Model S  "m3"=Model 3  "mx"=Model X
                                "my"=Model Y  "ct"=Cybertruck
-                years 随便写文字，例如 "2021–2024"；写 "2020+" 会自动显示成
-                "ab 2020"（德语）/ "2020+"（英语）
+                years 适配年份，按年份筛选靠它，所以请按下面三种格式之一写：
+                  "2021–2024"  从 2021 到 2024 年
+                  "2020+"      2020 年起至今（显示为 "ab 2020" / "2020+"）
+                  "2023"       只适配 2023 年
+                不写年份（""）表示该车型所有年份都适配
      price      价格（CHF），写数字，例如 129 或 39.90
      image      图片链接，例如 "images/matte-model-y.jpg"；
                 留空 "" 就显示灰色占位图。建议图片比例 4:3，浅灰或白色背景
@@ -226,7 +229,11 @@ var I18N = {
     "hero.title": "Premium-Zubehör für jedes Tesla-Modell",
     "hero.text": "Sorgfältig ausgewählt, passgenau für Ihr Modell und Baujahr, geliefert aus der Schweiz.",
     "hero.cta": "Jetzt entdecken",
-    "hero.cta2": "Mein Modell wählen",
+    "vehicle.label": "Fahrzeug wählen",
+    "vehicle.model": "Modell",
+    "vehicle.year": "Baujahr",
+    "vehicle.allModels": "Alle Modelle",
+    "vehicle.allYears": "Alle Baujahre",
 
     "models.title": "Nach Modell einkaufen",
     "models.text": "Wählen Sie Ihr Fahrzeug und sehen Sie nur Zubehör, das passt.",
@@ -348,7 +355,11 @@ var I18N = {
     "hero.title": "Premium accessories for every Tesla model",
     "hero.text": "Carefully selected, made to fit your model and year, shipped from Switzerland.",
     "hero.cta": "Shop now",
-    "hero.cta2": "Choose my model",
+    "vehicle.label": "Select your vehicle",
+    "vehicle.model": "Model",
+    "vehicle.year": "Year",
+    "vehicle.allModels": "All models",
+    "vehicle.allYears": "All years",
 
     "models.title": "Shop by model",
     "models.text": "Choose your vehicle and see only accessories that fit.",
@@ -568,7 +579,22 @@ section[id] { scroll-margin-top: var(--header-h); }
 .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #a9bfe6; }
 .hero h1 { font-size: clamp(40px, 7.2vw, 88px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; max-width: 12em; margin: 22px auto 0; }
 .hero p.lead { margin: 24px auto 0; max-width: 32em; font-size: clamp(17px, 2vw, 21px); color: #b7c5de; }
-.hero__cta { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+/* 首屏的选车栏：车型 + 年份 + 按钮 */
+.vsel { margin: 40px auto 0; max-width: 720px; display: grid; gap: 4px; padding: 8px; background: #fff; color: var(--text); border-radius: 22px; text-align: left; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.vsel__field { display: block; padding: 8px 16px; }
+.vsel__field + .vsel__field { border-top: 1px solid var(--line); }
+.vsel__field span { display: block; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.vsel select, .select { -webkit-appearance: none; appearance: none; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230b1f3a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 2px center / 12px 8px; }
+.vsel select { width: 100%; border: 0; padding: 3px 24px 3px 0; font-size: 17px; font-weight: 600; color: var(--text); border-radius: 6px; }
+.vsel select:disabled { color: #9aa4b2; cursor: default; opacity: 1; }
+.vsel .btn { width: 100%; }
+@media (min-width: 640px) {
+  .vsel { grid-template-columns: 1fr 1fr auto; align-items: center; gap: 0; padding: 8px 8px 8px 14px; border-radius: var(--pill); }
+  .vsel__field + .vsel__field { border-top: 0; border-left: 1px solid var(--line); }
+  .vsel .btn { width: auto; margin-left: 8px; }
+}
+.select { min-height: 40px; padding: 0 40px 0 16px; border: 1px solid var(--line); border-radius: var(--pill); background-color: #fff; background-position: right 16px center; font-size: 14px; font-weight: 500; }
+.select:hover { border-color: var(--navy); }
 .hero .btn { min-height: 54px; padding: 0 34px; font-size: 16px; }
 .btn--ondark { background: transparent; border-color: rgba(255,255,255,.35); color: #fff; }
 .btn--ondark:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
@@ -742,10 +768,12 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
       <p class="eyebrow" data-i18n="hero.eyebrow"></p>
       <h1 data-i18n="hero.title"></h1>
       <p class="lead" data-i18n="hero.text"></p>
-      <div class="hero__cta">
-        <a class="btn btn--light" href="#produkte" data-i18n="hero.cta"></a>
-        <a class="btn btn--ondark" href="#modelle" data-i18n="hero.cta2"></a>
-      </div>
+      <!-- 选车栏：选车型和年份后，点按钮跳到产品区并只显示适配的产品 -->
+      <form class="vsel" id="vsel" data-i18n-aria="vehicle.label">
+        <label class="vsel__field"><span data-i18n="vehicle.model"></span><select id="v-model"></select></label>
+        <label class="vsel__field"><span data-i18n="vehicle.year"></span><select id="v-year"></select></label>
+        <button class="btn btn--primary" type="submit" data-i18n="hero.cta"></button>
+      </form>
     </div>
   </section>
 
@@ -826,6 +854,10 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
         <div>
           <div class="filter__label" id="f-model-l" data-i18n="filter.model"></div>
           <div class="chips" id="f-model" role="group" aria-labelledby="f-model-l"></div>
+        </div>
+        <div id="f-year-wrap" hidden>
+          <label class="filter__label" for="f-year" style="display:block" data-i18n="vehicle.year"></label>
+          <select class="select" id="f-year"></select>
         </div>
         <div>
           <div class="filter__label" id="f-cat-l" data-i18n="filter.category"></div>
@@ -990,17 +1022,19 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
    ==================================================================== */
 (function () {
   var MODELS = [
-    { key: "ms", label: "Model S" },
-    { key: "m3", label: "Model 3" },
-    { key: "mx", label: "Model X" },
-    { key: "my", label: "Model Y" },
-    { key: "ct", label: "Cybertruck" }
+    /* from = 该车型最早的年份，决定年份下拉菜单从哪一年开始 */
+    { key: "ms", label: "Model S", from: 2012 },
+    { key: "m3", label: "Model 3", from: 2017 },
+    { key: "mx", label: "Model X", from: 2016 },
+    { key: "my", label: "Model Y", from: 2020 },
+    { key: "ct", label: "Cybertruck", from: 2024 }
   ];
+  var THIS_YEAR = new Date().getFullYear();
   var CATEGORIES = ["mats", "screen", "organizer", "sunshade", "charging", "exterior"];
   var DEFAULT_LANG = "de";
   var OG_LOCALE = { de: "de_CH", en: "en_GB", fr: "fr_CH", it: "it_CH" };
 
-  var state = { lang: DEFAULT_LANG, model: "all", cat: "all", legal: null };
+  var state = { lang: DEFAULT_LANG, model: "all", year: "all", cat: "all", legal: null };
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- 语言 ---------- */
@@ -1112,7 +1146,7 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
     PRODUCTS.filter(function (p) { return p.bestseller; }).slice(0, 6).forEach(function (p) { best.appendChild(card(p)); });
 
     var list = PRODUCTS.filter(function (p) {
-      var okModel = state.model === "all" || (p.fits || []).some(function (f) { return f.model === state.model; });
+      var okModel = state.model === "all" || (p.fits || []).some(function (f) { return f.model === state.model && yearOk(f.years); });
       var okCat = state.cat === "all" || p.category === state.cat;
       return okModel && okCat;
     });
@@ -1164,7 +1198,52 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
     });
   }
 
+  /* ---------- 选车：车型 + 年份 ---------- */
+  function modelByKey(key) {
+    for (var i = 0; i < MODELS.length; i++) if (MODELS[i].key === key) return MODELS[i];
+    return null;
+  }
+  /* "2021–2024" → [2021, 2024]； "2020+" → [2020, 9999]； "2023" → [2023, 2023]；读不出年份 → null（视为全部适配） */
+  function parseYears(y) {
+    var m = String(y || "").match(/\d{4}/g);
+    if (!m) return null;
+    var from = Number(m[0]);
+    return [from, m[1] ? Number(m[1]) : (/\+/.test(y) ? 9999 : from)];
+  }
+  function yearOk(y) {
+    if (state.year === "all") return true;
+    var r = parseYears(y);
+    return !r || (state.year >= r[0] && state.year <= r[1]);
+  }
+  function normalizeVehicle() {
+    var m = modelByKey(state.model);
+    if (!m) { state.model = "all"; state.year = "all"; return; }
+    if (state.year !== "all" && !(state.year >= m.from && state.year <= THIS_YEAR)) state.year = "all";
+  }
+  function fillSelect(sel, items, value) {
+    sel.innerHTML = "";
+    items.forEach(function (it) { var o = el("option", null, it.label); o.value = it.key; sel.appendChild(o); });
+    sel.value = String(value);
+  }
+  function renderVehicle() {
+    var m = modelByKey(state.model);
+    var years = [{ key: "all", label: t("vehicle.allYears") }];
+    if (m) for (var y = THIS_YEAR; y >= m.from; y--) years.push({ key: String(y), label: String(y) });
+    fillSelect($("v-model"), [{ key: "all", label: t("vehicle.allModels") }].concat(MODELS), state.model);
+    fillSelect($("v-year"), years, state.year);
+    fillSelect($("f-year"), years, state.year);
+    $("v-year").disabled = !m;
+    $("f-year-wrap").hidden = !m;
+    try { localStorage.setItem("lumet-vehicle", JSON.stringify({ model: state.model, year: state.year })); } catch (e) {}
+  }
+  function pickYear() { state.year = this.value === "all" ? "all" : Number(this.value); renderFilters(); renderProducts(); }
+  $("v-model").addEventListener("change", function () { state.model = this.value; renderFilters(); renderProducts(); });
+  $("v-year").addEventListener("change", pickYear);
+  $("f-year").addEventListener("change", pickYear);
+  $("vsel").addEventListener("submit", function (e) { e.preventDefault(); $("produkte").scrollIntoView(); });
+
   function renderFilters() {
+    normalizeVehicle(); renderVehicle();
     chips($("f-model"), [{ key: "all", label: t("filter.all") }].concat(MODELS), "model");
     chips($("f-cat"), [{ key: "all", label: t("filter.allCats") }].concat(
       CATEGORIES.map(function (c) { return { key: c, label: t("cat." + c) }; })), "cat");
@@ -1243,6 +1322,12 @@ dialog::backdrop { background: rgba(11,31,58,.55); }
     addr.appendChild(document.createTextNode(line));
   });
   $("year").textContent = new Date().getFullYear();
+
+  /* 记住上次选的车型和年份 */
+  try {
+    var saved = JSON.parse(localStorage.getItem("lumet-vehicle") || "null");
+    if (saved && modelByKey(saved.model)) { state.model = saved.model; state.year = Number(saved.year) || "all"; }
+  } catch (e) {}
 
   setLang(initialLang(), false);
 })();
