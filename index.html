@@ -518,6 +518,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 section[id] { scroll-margin-top: var(--header-h); }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+/* ---------- 适配保护：防止任何内容把页面撑得比屏幕宽 ----------
+   手机浏览器遇到比屏幕宽的内容时会把整页缩小，右边就会出现空白。
+   下面几条规则是全站的保险，新增板块时不要删。 */
+html { overflow-x: hidden; }
+@supports (overflow: clip) { html { overflow-x: clip; } }
+body { overflow-wrap: break-word; }
+img, svg, video, iframe, input, select, textarea, button { max-width: 100%; }
+/* 单列网格的列宽不能被内容撑开（后面的媒体查询会在大屏上改成多列） */
+.usps, .about, .contact, .form, .info, .footer__top, .band .wrap, .vsel { grid-template-columns: minmax(0, 1fr); }
+/* 网格和弹性布局里的子元素都允许收缩 */
+.grid > *, .tiles > *, .filters > *, .usps > *, .usp > *, .about > *, .contact > *, .form > *, .info > *, .info dl > *, .footer__top > *, .band .wrap > *, .stats > *, .vsel > *, .card__foot > * { min-width: 0; }
+@media (max-width: 480px) { h1, h2, h3 { -webkit-hyphens: auto; hyphens: auto; } }
+
 .section { padding: var(--section) 0; }
 .section--soft { background: var(--soft); }
 .section-head { max-width: 640px; margin-bottom: 40px; }
@@ -577,7 +590,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 .hero::after { content: ""; position: absolute; z-index: -1; left: 50%; top: calc(100% - clamp(70px, 11vw, 150px)); width: max(1500px, 170vw); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #050f22 82%, #081a3a 100%); border-top: 1px solid rgba(170,205,255,.75); box-shadow: 0 -18px 70px rgba(64,128,255,.55), 0 -2px 14px rgba(190,220,255,.6), inset 0 24px 60px rgba(64,128,255,.28); }
 .hero .wrap { width: 100%; padding-top: calc(var(--header-h) + 56px); padding-bottom: clamp(130px, 20vw, 230px); }
 .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #a9bfe6; }
-.hero h1 { font-size: clamp(40px, 7.2vw, 88px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; max-width: 12em; margin: 22px auto 0; }
+.hero h1 { font-size: clamp(32px, 9.4vw, 88px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; max-width: 12em; margin: 22px auto 0; }
 .hero p.lead { margin: 24px auto 0; max-width: 32em; font-size: clamp(17px, 2vw, 21px); color: #b7c5de; }
 /* 首屏的选车栏：车型 + 年份 + 按钮 */
 .vsel { margin: 40px auto 0; max-width: 720px; display: grid; gap: 4px; padding: 8px; background: #fff; color: var(--text); border-radius: 22px; text-align: left; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
@@ -662,7 +675,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 .center { text-align: center; margin-top: 40px; }
 
 /* ---------- 筛选 ---------- */
-.filters { display: grid; gap: 16px; margin-bottom: 20px; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 20px; }
 .filter__label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0 calc(var(--pad) * -1); padding-left: var(--pad); padding-right: var(--pad); scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
